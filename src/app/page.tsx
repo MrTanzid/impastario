@@ -269,7 +269,11 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="reology-table-wrapper">
+            <p className="mobile-scroll-hint" aria-hidden="true">
+              ← Scorri la tabella per visualizzare tutti i parametri di forza W →
+            </p>
+
+            <div className="reology-table-wrapper" tabIndex={0} role="region" aria-label="Matrice reologica e classificazione farine">
               <table className="reology-table">
                 <thead>
                   <tr>
@@ -416,7 +420,11 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="benchmark-table-wrapper">
+          <p className="mobile-scroll-hint" aria-hidden="true">
+            ← Scorri la tabella per confrontare tutti gli stili e parametri →
+          </p>
+
+          <div className="benchmark-table-wrapper" tabIndex={0} role="region" aria-label="Tabella comparativa stili di pizza">
             <table className="benchmark-table">
               <thead>
                 <tr>

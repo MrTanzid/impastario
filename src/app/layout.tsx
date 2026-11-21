@@ -2,6 +2,7 @@ import type {Metadata, Viewport} from 'next';
 import Script from 'next/script';
 import Link from 'next/link';
 import {Logo} from '@/components/Logo';
+import {SiteHeader} from '@/components/SiteHeader';
 import {BackToTop} from '@/components/BackToTop';
 import {CommandMenu} from '@/components/CommandMenu';
 import './globals.css';
@@ -157,22 +158,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           `}
         </Script>
 
-        <header className="site-header">
-          <div className="container">
-            <nav className="nav-row" aria-label="Navigazione principale">
-              <Logo href="/" />
-              <div className="nav-links">
-                <Link className="nav-link" href="/">Home</Link>
-                <Link className="nav-link" href="/calcolatori">Calcolatori</Link>
-                <Link className="nav-link" href="/blog">Blog</Link>
-                <Link className="nav-link" href="/guide">Guide</Link>
-                <Link className="nav-link" href="/glossario">Glossario</Link>
-                <Link className="nav-link" href="/ricette">Ricette</Link>
-                <Link className="nav-link" href="/preferiti">Preferiti</Link>
-              </div>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader />
 
         {children}
 
