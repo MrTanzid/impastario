@@ -1,0 +1,1 @@
+import {Favorites} from '@/components/Site';export const metadata={title:'Preferiti',description:'Le tue ricette e i tuoi calcoli salvati in locale.'};export default function Page(){return <Favorites/>}
