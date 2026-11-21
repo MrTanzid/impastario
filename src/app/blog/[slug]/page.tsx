@@ -135,35 +135,37 @@ export default async function BlogPostPage({
       />
       <ReadingProgressBar />
       <main className="container page-section">
-        {/* Navigation Breadcrumb */}
-        <div className="article-nav-strip">
-          <Link href="/blog" className="article-back-link">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Tutti gli articoli</span>
-          </Link>
-          <span className={`article-category-tag ${categoryVariant}`}>{article.category}</span>
-        </div>
+        {/* Full-Width Masthead Header: Title, Subtitle, Metadata & Share */}
+        <header className="article-hero-masthead">
+          <div className="article-nav-strip">
+            <Link href="/blog" className="article-back-link">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Tutti gli articoli</span>
+            </Link>
+            <span className={`article-category-tag ${categoryVariant}`}>{article.category}</span>
+          </div>
 
-        {/* Integrated Editorial Grid: Header & Body aligned with Sticky Sidebar */}
+          <h1 className="article-hero-title">{article.title}</h1>
+          <p className="article-lead-text">{article.subtitle}</p>
+
+          <div className="article-hero-meta-bar">
+            <div className="article-meta-row">
+              <div className="blog-meta-item">
+                <Calendar size={14} aria-hidden="true" />
+                <span>{article.date}</span>
+              </div>
+              <div className="blog-meta-item">
+                <Clock size={14} aria-hidden="true" />
+                <span>Tempo di lettura: {article.readTime}</span>
+              </div>
+            </div>
+            <ShareButtons title={article.title} />
+          </div>
+        </header>
+
+        {/* 2-Column Editorial Grid: Content on Left, Sticky Technical Sidebar on Right */}
         <div className="article-editorial-grid">
           <div className="article-main-column">
-            {/* Masthead Header aligned with main reading column */}
-            <header className="article-header-block">
-              <h1 className="article-hero-title">{article.title}</h1>
-              <p className="article-lead-text">{article.subtitle}</p>
-
-              <div className="article-meta-row">
-                <div className="blog-meta-item">
-                  <Calendar size={14} aria-hidden="true" />
-                  <span>{article.date}</span>
-                </div>
-                <div className="blog-meta-item">
-                  <Clock size={14} aria-hidden="true" />
-                  <span>Tempo di lettura: {article.readTime}</span>
-                </div>
-              </div>
-            </header>
-
             {/* Main Reading Content */}
             <article className="article-content-layout">
               {/* Sections */}
@@ -194,10 +196,8 @@ export default async function BlogPostPage({
                 </section>
               )}
 
-              {/* Bottom Share & Calculator Callout */}
+              {/* Bottom Calculator Callout */}
               <div className="article-footer-tools">
-                <ShareButtons title={article.title} />
-
                 <div className="article-calculator-callout">
                   <div className="calc-callout-text">
                     <h3>Applica i calcoli al tuo impasto</h3>
@@ -212,7 +212,7 @@ export default async function BlogPostPage({
             </article>
           </div>
 
-          {/* Sticky Sidebar aligned alongside masthead and content */}
+          {/* Sticky Sidebar aligned alongside content */}
           <aside className="article-sidebar-column">
             <div className="article-sidebar-sticky">
               {/* Technical Brief & Key Takeaways Card */}
