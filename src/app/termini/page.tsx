@@ -21,7 +21,7 @@ export default function TerminiPage() {
         <div className="editorial-main-content">
           <h3>1. Oggetto e finalità del servizio</h3>
           <p>
-            <strong>Impastario</strong> è un registro indipendente di calcolatori e guide pratiche dedicato all’arte della panificazione e della pizza. Il servizio è fornito a titolo gratuito per supportare appassionati e professionisti nell’applicazione della percentuale del panettiere (<em>Baker&apos;s Math</em>), nel dimensionamento dei panetti e nel calcolo dei parametri di fermentazione.
+            <strong className="notranslate" translate="no">Impastario</strong> è un registro indipendente di calcolatori e guide pratiche dedicato all’arte della panificazione e della pizza. Il servizio è fornito a titolo gratuito per supportare appassionati e professionisti nell’applicazione della percentuale del panettiere (<em>Baker&apos;s Math</em>), nel dimensionamento dei panetti e nel calcolo dei parametri di fermentazione.
           </p>
 
           <h3>2. Natura orientativa e scientifica dei calcoli</h3>
@@ -43,7 +43,7 @@ export default function TerminiPage() {
 
           <h3>3. Limitazione di responsabilità</h3>
           <p>
-            Impastario e i suoi autori non potranno in alcun caso essere ritenuti responsabili per eventuali risultati insoddisfacenti nella panificazione, danni ad attrezzature (inclusi forni, pale o impastatrici) o sprechi di materie prime derivanti dall’applicazione delle stime fornite.
+            <span className="notranslate" translate="no">Impastario</span> e i suoi autori non potranno in alcun caso essere ritenuti responsabili per eventuali risultati insoddisfacenti nella panificazione, danni ad attrezzature (inclusi forni, pale o impastatrici) o sprechi di materie prime derivanti dall’applicazione delle stime fornite.
             Per le norme specifiche sulla sicurezza ad alte temperature, consulta il nostro{' '}
             <Link href="/disclaimer">Disclaimer e Note di Sicurezza</Link>.
           </p>

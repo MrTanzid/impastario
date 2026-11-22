@@ -12,7 +12,7 @@ export default function ChiSiamoPage() {
         <div>
           <h2>Chi siamo e metodologia</h2>
           <p className="section-desc">
-            Origine, rigore scientifico e trasparenza editoriale del registro Impastario.
+            Origine, rigore scientifico e trasparenza editoriale del registro <span className="notranslate" translate="no">Impastario</span>.
           </p>
         </div>
       </div>

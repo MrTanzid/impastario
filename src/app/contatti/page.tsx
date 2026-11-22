@@ -13,7 +13,7 @@ export default function ContattiPage() {
         <div>
           <h2>Contatti e assistenza</h2>
           <p className="section-desc">
-            Canali ufficiali per comunicare con la redazione tecnica di Impastario.
+            Canali ufficiali per comunicare con la redazione tecnica di <span className="notranslate" translate="no">Impastario</span>.
           </p>
         </div>
       </div>

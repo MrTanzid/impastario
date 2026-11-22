@@ -27,7 +27,7 @@ export default function CookiePolicyPage() {
 
           <h3>2. Nessun cookie di profilazione né tracciamento pubblicitario</h3>
           <p>
-            Il sito web <strong>Impastario</strong> adotta una politica rigorosa di trasparenza tecnica:
+            Il sito web <strong className="notranslate" translate="no">Impastario</strong> adotta una politica rigorosa di trasparenza tecnica:
           </p>
           <ul>
             <li><strong>Zero cookie di profilazione</strong>: non tracciamo le tue abitudini di navigazione né creiamo profili pubblicitari.</li>
@@ -35,9 +35,9 @@ export default function CookiePolicyPage() {
             <li><strong>Zero banner invasivi obbligatori</strong>: in conformità alle Linee Guida del Garante Privacy del 10 giugno 2021, i siti che impiegano esclusivamente tecnologie tecniche essenziali sono esentati dall’obbligo di mostrare banner di blocco preventivo del consenso.</li>
           </ul>
 
-          <h3>3. Uso tecnico del LocalStorage su Impastario</h3>
+          <h3>3. Uso tecnico del LocalStorage su <span className="notranslate" translate="no">Impastario</span></h3>
           <p>
-            L’unica tecnologia di memorizzazione persistente utilizzata da Impastario è il <em>LocalStorage</em> tecnico integrato nel tuo browser, impiegato per le seguenti finalità:
+            L’unica tecnologia di memorizzazione persistente utilizzata da <span className="notranslate" translate="no">Impastario</span> è il <em>LocalStorage</em> tecnico integrato nel tuo browser, impiegato per le seguenti finalità:
           </p>
           <div className="ledger-box" style={{marginBlock: 'var(--space-md)'}}>
             <div className="ledger-row">

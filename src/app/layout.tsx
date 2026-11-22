@@ -1,10 +1,10 @@
-import type {Metadata, Viewport} from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import Link from 'next/link';
-import {Logo} from '@/components/Logo';
-import {SiteHeader} from '@/components/SiteHeader';
-import {BackToTop} from '@/components/BackToTop';
-import {CommandMenu} from '@/components/CommandMenu';
+import { Logo } from '@/components/Logo';
+import { SiteHeader } from '@/components/SiteHeader';
+import { BackToTop } from '@/components/BackToTop';
+import { CommandMenu } from '@/components/CommandMenu';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -57,15 +57,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      {url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon'},
-      {url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png'},
-      {url: '/icon.svg', type: 'image/svg+xml'},
-      {url: '/icon-192x192.png', sizes: '192x192', type: 'image/png'},
-      {url: '/icon-512x512.png', sizes: '512x512', type: 'image/png'},
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
     apple: [
-      {url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'},
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   manifest: '/manifest.webmanifest',
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">
       <head>
@@ -92,6 +92,15 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        {/* Brand identity protection against browser auto-translation */}
+        <meta name="application-name" content="Impastario" translate="no" className="notranslate" />
+        <meta name="apple-mobile-web-app-title" content="Impastario" translate="no" className="notranslate" />
+        <meta property="og:site_name" content="Impastario" translate="no" className="notranslate" />
+        <meta name="brand" content="Impastario" translate="no" className="notranslate" />
+        <meta name="brand_name" content="Impastario" translate="no" className="notranslate" />
+        <meta name="author" content="Impastario" translate="no" className="notranslate" />
+        <meta name="publisher" content="Impastario" translate="no" className="notranslate" />
+        <meta name="copyright" content="Impastario" translate="no" className="notranslate" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,7 +140,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
                   url: 'https://impastario.bond',
                   name: 'Impastario · Registro & Calcolatori per la Pizza',
                   alternateName: ['Impastario', 'Pizza Dough Calculator', 'Calcolatore Pizza'],
-                  publisher: {'@id': 'https://impastario.bond/#organization'},
+                  publisher: { '@id': 'https://impastario.bond/#organization' },
                   inLanguage: ['it-IT', 'en-US'],
                   potentialAction: {
                     '@type': 'SearchAction',
@@ -167,7 +176,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
             <div className="footer-grid">
               <div className="footer-col">
                 <Logo href="/" />
-                <p className="section-desc" style={{marginTop: 'var(--space-sm)'}}>
+                <p className="section-desc" style={{ marginTop: 'var(--space-sm)' }}>
                   Registro di strumenti per pianificare impasti, idratazione, curve di lievitazione e gestione forno. Nessun account richiesto, ricette salvate localmente nel browser.
                 </p>
               </div>

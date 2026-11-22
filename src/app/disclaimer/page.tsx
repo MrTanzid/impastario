@@ -40,7 +40,7 @@ export default function DisclaimerPage() {
 
           <h3>2. Allergeni alimentari e celiachia</h3>
           <p>
-            Le ricette e le formule presenti su Impastario prevedono l’impiego di farine di grano tenero (Tipo 00, Tipo 0, Tipo 1, Tipo 2 e Manitoba), le quali contengono naturalmente <strong>glutine</strong> (complessi proteici di gliadine e glutenine).
+            Le ricette e le formule presenti su <span className="notranslate" translate="no">Impastario</span> prevedono l’impiego di farine di grano tenero (Tipo 00, Tipo 0, Tipo 1, Tipo 2 e Manitoba), le quali contengono naturalmente <strong>glutine</strong> (complessi proteici di gliadine e glutenine).
           </p>
           <ul>
             <li>Le preparazioni con farine convenzionali non sono idonee al consumo da parte di persone affette da celiachia o sensibilità al glutine non celiaca.</li>

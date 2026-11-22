@@ -21,14 +21,14 @@ export default function PrivacyPolicyPage() {
         <div className="editorial-main-content">
           <h3>1. Titolare del trattamento</h3>
           <p>
-            Il titolare del trattamento dei dati per la piattaforma <strong>Impastario</strong> (disponibile all’indirizzo{' '}
-            <a href="https://impastario.bond">https://impastario.bond</a>) è la redazione di Impastario, contattabile per qualsiasi chiarimento o richiesta all’indirizzo email{' '}
+            Il titolare del trattamento dei dati per la piattaforma <strong className="notranslate" translate="no">Impastario</strong> (disponibile all’indirizzo{' '}
+            <a href="https://impastario.bond">https://impastario.bond</a>) è la redazione di <span className="notranslate" translate="no">Impastario</span>, contattabile per qualsiasi chiarimento o richiesta all’indirizzo email{' '}
             <a href="mailto:contact@impastario.bond">contact@impastario.bond</a>.
           </p>
 
           <h3>2. Principi di privacy by design e assenza di account</h3>
           <p>
-            Impastario è progettato secondo i principi di <em>privacy by design</em> e minimizzazione dei dati (art. 5 GDPR):
+            <span className="notranslate" translate="no">Impastario</span> è progettato secondo i principi di <em>privacy by design</em> e minimizzazione dei dati (art. 5 GDPR):
           </p>
           <ul>
             <li>Non è richiesta alcuna registrazione né creazione di account per utilizzare i calcolatori.</li>
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
 
           <h3>5. Cookie e tracciamento</h3>
           <p>
-            Impastario <strong>non impiega cookie di profilazione</strong>, cookie pubblicitari né strumenti di tracciamento invasivo di terze parti. Per maggiori dettagli sull’assenza di cookie traccianti e sulla memoria locale, consulta la nostra{' '}
+            <span className="notranslate" translate="no">Impastario</span> <strong>non impiega cookie di profilazione</strong>, cookie pubblicitari né strumenti di tracciamento invasivo di terze parti. Per maggiori dettagli sull’assenza di cookie traccianti e sulla memoria locale, consulta la nostra{' '}
             <Link href="/cookie-policy">Informativa estesa sui Cookie</Link>.
           </p>
 
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
 
           <h3>7. Diritti dell’interessato</h3>
           <p>
-            Ai sensi degli articoli 15-22 del Regolamento UE 2016/679, l’interessato ha il diritto di chiedere al titolare l’accesso ai propri dati, la rettifica, la cancellazione o la limitazione del trattamento. Poiché Impastario non conserva dati identificativi personali né associa i log tecnici a profili utente, l’esercizio dei diritti può essere inoltrato all’indirizzo <a href="mailto:contact@impastario.bond">contact@impastario.bond</a>.
+            Ai sensi degli articoli 15-22 del Regolamento UE 2016/679, l’interessato ha il diritto di chiedere al titolare l’accesso ai propri dati, la rettifica, la cancellazione o la limitazione del trattamento. Poiché <span className="notranslate" translate="no">Impastario</span> non conserva dati identificativi personali né associa i log tecnici a profili utente, l’esercizio dei diritti può essere inoltrato all’indirizzo <a href="mailto:contact@impastario.bond">contact@impastario.bond</a>.
           </p>
           <p>
             Resta salvo il diritto di proporre reclamo all’Autorità Garante per la Protezione dei Dati Personali (Piazza Venezia 11, 00187 Roma, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>).
