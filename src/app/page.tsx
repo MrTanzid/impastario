@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import {HeroWorkbench} from '@/components/HeroWorkbench';
-import {BookOpen, Clock, Scale, ShieldCheck, Flame, Bookmark} from 'lucide-react';
+import { HeroWorkbench } from '@/components/HeroWorkbench';
+import { DoughTroubleshooter } from '@/components/DoughTroubleshooter';
+import { BookOpen, Clock, Scale, ArrowRight, Flame, Layers, Sparkles, ChefHat, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -119,7 +120,7 @@ export default function Home() {
               <p className="spotlight-desc">
                 La formula fondante dell’arte bianca. Inserisci la farina come riferimento base 100% e ottieni all’istante le dosi esatte di acqua, lievito fresco o secco e sale marino per qualsiasi quantitativo.
               </p>
-              
+
               <div className="spotlight-formula-box">
                 Idratazione (%) = (Peso Acqua / Peso Farina) × 100
               </div>
@@ -131,8 +132,8 @@ export default function Home() {
                 <span className="spotlight-chip">Pinsa: dal 75% all’80%</span>
               </div>
 
-              <div style={{marginTop: 'var(--space-md)'}}>
-                <Link href="/calcolo-idratazione-impasto-pizza" className="btn btn-secondary btn-small" style={{width: '100%', justifyContent: 'center'}}>
+              <div style={{ marginTop: 'var(--space-md)' }}>
+                <Link href="/calcolo-idratazione-impasto-pizza" className="btn btn-secondary btn-small" style={{ width: '100%', justifyContent: 'center' }}>
                   Apri calcolatore idratazione
                 </Link>
               </div>
@@ -252,86 +253,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 4: Reologia delle Farine & Scala Chopin (Tactile Technical Matrix Board) */}
+      {/* SECTION 4: Diagnostica Rapida dell'Impasto (Interactive Troubleshooting Workbench) */}
       <section className="page-section">
         <div className="container">
-          <div className="reology-matrix-panel">
-            <div className="section-masthead" style={{borderTop: 'none', paddingTop: 0}}>
-              <div>
-                <h2>Reologia e classificazione farine (Scala W)</h2>
-                <p className="section-desc">
-                  La matrice scientifica per prevedere assorbimento d’acqua, stabilità meccanica e tempi di fermentazione ottimali.
-                </p>
-              </div>
-              <Link className="btn btn-secondary btn-small" href="/glossario">
-                <Bookmark size={14} aria-hidden="true" />
-                <span>Glossario completo</span>
-              </Link>
-            </div>
-
-            <p className="mobile-scroll-hint" aria-hidden="true">
-              ← Scorri la tabella per visualizzare tutti i parametri di forza W →
-            </p>
-
-            <div className="reology-table-wrapper" tabIndex={0} role="region" aria-label="Matrice reologica e classificazione farine">
-              <table className="reology-table">
-                <thead>
-                  <tr>
-                    <th>Classificazione Farina</th>
-                    <th>Forza Alveografica W</th>
-                    <th>Rapporto P/L</th>
-                    <th>Assorbimento H2O</th>
-                    <th>Tempo Maturazione</th>
-                    <th>Destinazione Consigliata</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Farina Debole</strong></td>
-                    <td className="num">W 160 / 200</td>
-                    <td className="num">0.40 / 0.50</td>
-                    <td className="num">50% / 55%</td>
-                    <td>da 2 a 6 ore a temperatura ambiente</td>
-                    <td>Biscotti, crostate e rinfreschi rapidi</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Farina Media</strong></td>
-                    <td className="num">W 220 / 260</td>
-                    <td className="num">0.50 / 0.60</td>
-                    <td className="num">58% / 62%</td>
-                    <td>da 8 a 12 ore a giornata</td>
-                    <td>Pizza tonda classica e focaccia semplice</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Farina di Forza</strong></td>
-                    <td className="num">W 280 / 320</td>
-                    <td className="num">0.55 / 0.70</td>
-                    <td className="num">65% / 72%</td>
-                    <td>da 24 a 48 ore in frigo a 4°C</td>
-                    <td>Pizza napoletana contemporanea e biga</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Farina Forte / Manitoba</strong></td>
-                    <td className="num">W 340 / 400</td>
-                    <td className="num">0.65 / 0.80</td>
-                    <td className="num">75% / 85%</td>
-                    <td>da 48 a 72 ore in frigo a 4°C</td>
-                    <td>Pizza in teglia alla romana e grandi lievitati</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="glossary-quick-strip">
-              <span className="glossary-quick-label">Termini dal glossario:</span>
-              <Link href="/glossario#alveolatura" className="glossary-pill-link">Alveolatura</Link>
-              <Link href="/glossario#appretto" className="glossary-pill-link">Appretto</Link>
-              <Link href="/glossario#autolisi" className="glossary-pill-link">Autolisi</Link>
-              <Link href="/glossario#biga" className="glossary-pill-link">Biga</Link>
-              <Link href="/glossario#biscotto-di-casapulla" className="glossary-pill-link">Biscotto di Casapulla</Link>
-              <Link href="/glossario#rapporto-pl" className="glossary-pill-link">Rapporto P/L</Link>
-            </div>
-          </div>
+          <DoughTroubleshooter />
         </div>
       </section>
 
@@ -354,7 +279,7 @@ export default function Home() {
             {/* Left 60%: Major Lead Feature Article */}
             <article className="magazine-lead-story">
               <h3 className="magazine-lead-title">
-                <Link href="/blog/maturazione-in-frigorifero-4-gradi" style={{textDecoration: 'none', color: 'inherit'}}>
+                <Link href="/blog/maturazione-in-frigorifero-4-gradi" style={{ textDecoration: 'none', color: 'inherit' }}>
                   La maturazione a 4°C: differenze enzimatiche e tempi
                 </Link>
               </h3>
@@ -362,11 +287,11 @@ export default function Home() {
                 Perché la fermentazione e la maturazione viaggiano a velocità differenti al freddo e come sfruttare la quiescenza dei saccaromiceti per sviluppare zuccheri e profumi.
               </p>
 
-              <aside className="article-callout-box" style={{marginBlock: 'var(--space-md)'}}>
+              <aside className="article-callout-box" style={{ marginBlock: 'var(--space-md)' }}>
                 <strong>Punto chiave:</strong> A 4°C i lieviti riducono drasticamente l’emissione di gas, mentre le amilasi e le proteasi continuano a predigerire amidi complessi e glutine.
               </aside>
 
-              <div className="article-meta-row" style={{marginTop: 'auto', paddingTop: 'var(--space-md)'}}>
+              <div className="article-meta-row" style={{ marginTop: 'auto', paddingTop: 'var(--space-md)' }}>
                 <div className="blog-meta-item">
                   <Clock size={14} aria-hidden="true" />
                   <span>Tempo di lettura: 5 min</span>
@@ -405,72 +330,174 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 6: Matrice Benchmark degli Stili di Pizza (High-Density Comparative Matrix) */}
-      <section className="page-section" style={{borderBottom: 'none'}}>
+      {/* SECTION 6: Le 4 Scuole della Pizza Italiana: Anatomia e Formule (Tactile Style Archetypes) */}
+      <section className="page-section" style={{ borderBottom: 'none' }}>
         <div className="container">
           <div className="section-masthead">
             <div>
-              <h2>Matrice benchmark degli stili di pizza italiani</h2>
+              <h2>Le 4 scuole della pizza italiana: anatomia e formule</h2>
               <p className="section-desc">
-                Parametri standard di idratazione, peso panetto, tempi di maturazione e temperatura di cottura per ciascuna specialità.
+                Quattro stili iconici decodificati: idratazione, cinetica termica, struttura della mollica e strumenti per replicarli.
               </p>
             </div>
             <Link className="btn btn-secondary btn-small" href="/ricette">
-              Tutte le ricette benchmark
+              <ChefHat size={14} aria-hidden="true" />
+              <span>Tutte le ricette benchmark</span>
             </Link>
           </div>
 
-          <p className="mobile-scroll-hint" aria-hidden="true">
-            ← Scorri la tabella per confrontare tutti gli stili e parametri →
-          </p>
+          <div className="styles-anatomy-grid">
+            {/* School 1: Napoletana Contemporanea */}
+            <article className="style-anatomy-card">
+              <div className="style-card-header">
+                <span className="tool-category-tag is-accent">Tradizione & Alta Idratazione</span>
+                <span className="style-card-number">01</span>
+              </div>
+              <h3 className="style-card-title">Pizza Napoletana Contemporanea</h3>
+              <p className="style-card-desc">
+                Cornicione a canotto pronunciato con alveolatura esplosiva, disco sottile e fondente al centro. Fermentazione con prefermento per massima leggerezza.
+              </p>
 
-          <div className="benchmark-table-wrapper" tabIndex={0} role="region" aria-label="Tabella comparativa stili di pizza">
-            <table className="benchmark-table">
-              <thead>
-                <tr>
-                  <th>Stile di Pizza</th>
-                  <th>Idratazione Media</th>
-                  <th>Peso Panetto</th>
-                  <th>Fermentazione</th>
-                  <th>Temperatura Forno</th>
-                  <th>Caratteristica Principale</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Pizza Napoletana STG</strong></td>
-                  <td className="num">dal 62% al 68%</td>
-                  <td className="num">da 250 a 280 g</td>
-                  <td>da 18 a 24 ore (mista frigo e ambiente)</td>
-                  <td className="num">da 450 a 485°C (in 60 / 90 secondi)</td>
-                  <td>Cornicione soffice a canotto, disco sottilissimo e morbido</td>
-                </tr>
-                <tr>
-                  <td><strong>Pizza in Teglia alla Romana</strong></td>
-                  <td className="num">dal 75% all’85%</td>
-                  <td className="num">550 g per teglia 30 per 40 cm</td>
-                  <td>da 24 a 48 ore in frigo a 4°C</td>
-                  <td className="num">da 280 a 300°C (in 10 / 12 minuti)</td>
-                  <td>Fondo dorato e croccante con mollica fortemente alveolata</td>
-                </tr>
-                <tr>
-                  <td><strong>Pizza Tonda Tradizionale</strong></td>
-                  <td className="num">dal 58% al 62%</td>
-                  <td className="num">da 180 a 220 g</td>
-                  <td>da 8 a 12 ore a temperatura ambiente</td>
-                  <td className="num">da 320 a 350°C (in 3 / 4 minuti)</td>
-                  <td>Stesura uniforme, friabilità marcata e croccantezza diffusa</td>
-                </tr>
-                <tr>
-                  <td><strong>Pinsa Romana Moderna</strong></td>
-                  <td className="num">dal 75% all’80%</td>
-                  <td className="num">da 300 a 350 g</td>
-                  <td>da 48 a 72 ore con prefermento</td>
-                  <td className="num">300°C (in 5 / 6 minuti)</td>
-                  <td>Forma ovale, mix frumento, soia e riso con crosta friabile e interno vuoto</td>
-                </tr>
-              </tbody>
-            </table>
+              <div className="style-metric-row">
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Idratazione</span>
+                  <span className="style-metric-val">68% / 72%</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Cottura</span>
+                  <span className="style-metric-val">480°C in 60 / 90 sec</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Fermentazione</span>
+                  <span className="style-metric-val">24h a 4°C o biga</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Panetto</span>
+                  <span className="style-metric-val">da 260 a 280 g</span>
+                </div>
+              </div>
+
+              <div className="style-card-footer">
+                <Link href="/calcolo-idratazione-impasto-pizza" className="btn btn-secondary btn-small">
+                  <span>Calcola impasto napoletana</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+
+            {/* School 2: Pizza in Teglia alla Romana */}
+            <article className="style-anatomy-card">
+              <div className="style-card-header">
+                <span className="tool-category-tag is-secondary">Cottura Croccante & Nido d’Ape</span>
+                <span className="style-card-number">02</span>
+              </div>
+              <h3 className="style-card-title">Pizza in Teglia alla Romana</h3>
+              <p className="style-card-desc">
+                Sviluppo verticale imponente con alveoli a nido d’ape, base scrocchiarella e superficie soffice. Ideale per forni domestici grazie alla teglia in ferro blu.
+              </p>
+
+              <div className="style-metric-row">
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Idratazione</span>
+                  <span className="style-metric-val">80% / 85%</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Cottura</span>
+                  <span className="style-metric-val">280°C in 12 min</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Fermentazione</span>
+                  <span className="style-metric-val">48h in frigo a 4°C</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Panetto</span>
+                  <span className="style-metric-val">550 g per 30x40 cm</span>
+                </div>
+              </div>
+
+              <div className="style-card-footer">
+                <Link href="/calcolo-pizza-in-teglia" className="btn btn-secondary btn-small">
+                  <span>Calcola dosi teglia</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+
+            {/* School 3: Pizza Tonda Tradizionale */}
+            <article className="style-anatomy-card">
+              <div className="style-card-header">
+                <span className="tool-category-tag is-tertiary">Bassa Idratazione & Friabilità</span>
+                <span className="style-card-number">03</span>
+              </div>
+              <h3 className="style-card-title">Pizza Tonda Tradizionale</h3>
+              <p className="style-card-desc">
+                Disco steso finissimo fino al bordo, cornicione basso e croccantezza uniforme su tutta la superficie. Impasto diretto a rapida digestione.
+              </p>
+
+              <div className="style-metric-row">
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Idratazione</span>
+                  <span className="style-metric-val">58% / 60%</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Cottura</span>
+                  <span className="style-metric-val">320°C in 3 / 4 min</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Fermentazione</span>
+                  <span className="style-metric-val">8 / 12h ambiente</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Panetto</span>
+                  <span className="style-metric-val">da 180 a 200 g</span>
+                </div>
+              </div>
+
+              <div className="style-card-footer">
+                <Link href="/calcolo-peso-panetto-pizza" className="btn btn-secondary btn-small">
+                  <span>Calcola grammatura</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+
+            {/* School 4: Pinsa Romana Moderna */}
+            <article className="style-anatomy-card">
+              <div className="style-card-header">
+                <span className="tool-category-tag is-accent">Multicereali & Prefermento</span>
+                <span className="style-card-number">04</span>
+              </div>
+              <h3 className="style-card-title">Pinsa Romana Moderna</h3>
+              <p className="style-card-desc">
+                Forma ovale allungata, farina di frumento unita a soia e riso. Crosta vitrea sottile all’esterno con cavità d’aria interne totalmente vuote.
+              </p>
+
+              <div className="style-metric-row">
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Idratazione</span>
+                  <span className="style-metric-val">75% / 80%</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Cottura</span>
+                  <span className="style-metric-val">300°C in 5 min</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Fermentazione</span>
+                  <span className="style-metric-val">da 48 a 72h con biga</span>
+                </div>
+                <div className="style-metric-item">
+                  <span className="style-metric-label">Panetto</span>
+                  <span className="style-metric-val">da 300 a 350 g</span>
+                </div>
+              </div>
+
+              <div className="style-card-footer">
+                <Link href="/calcolo-biga-pizza" className="btn btn-secondary btn-small">
+                  <span>Calcola biga e rinfresco</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
