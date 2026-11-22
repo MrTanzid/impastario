@@ -1353,6 +1353,7 @@
   .dense-ledger-panel,
   .process-step-node,
   .troubleshooter-panel,
+  .troubleshooter-detail-card,
   .style-anatomy-card,
   .magazine-lead-story,
   .calc-inputs-pane,
@@ -1399,6 +1400,38 @@
     width: 100%;
     justify-content: center;
     min-height: 48px;
+  }
+  .detail-action-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+  .detail-action-footer .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .detail-glossary-link {
+    text-align: center;
+    display: block;
+    padding-block: var(--space-2xs);
+  }
+  .troubleshooter-tab-btn {
+    min-height: 48px;
+  }
+  .style-card-footer .btn {
+    min-height: 48px;
+  }
+  .dense-ledger-row {
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+  }
+  .stepper-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .workbench-panetti-stepper {
+    min-height: 42px;
   }
   .calc-field input,
   .calc-field select,
@@ -2965,6 +2998,14 @@
   padding: var(--space-xl);
   display: flex;
   flex-direction: column;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+.flagship-spotlight-card:hover {
+  background: var(--color-paper-3);
+  box-shadow: 6px 6px 0 var(--color-ink);
 }
 
 .spotlight-badge {
@@ -3051,16 +3092,18 @@
   justify-content: space-between;
   align-items: center;
   padding-block: var(--space-2xs);
+  padding-inline: var(--space-xs);
   text-decoration: none;
   color: var(--color-ink);
   border-bottom: 1px dashed color-mix(in oklab, var(--color-rule) 60%, transparent);
-  transition-property: color;
+  transition-property: color, background-color, border-color;
   transition-duration: var(--dur-micro);
   transition-timing-function: var(--ease-out);
 }
 
 .dense-ledger-row:hover {
-  color: var(--color-accent);
+  color: var(--color-ink);
+  background: var(--color-paper-3);
 }
 
 .dense-row-title {
@@ -3094,6 +3137,14 @@
   box-shadow: 3px 3px 0 var(--color-ink);
   display: flex;
   flex-direction: column;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+.process-step-node:hover {
+  background: var(--color-paper-3);
+  box-shadow: 5px 5px 0 var(--color-ink);
 }
 
 .step-badge-row {
@@ -3248,6 +3299,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3xs);
+  transition-property: background-color;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+.diagnostic-block:hover {
+  background: var(--color-paper);
 }
 
 .diagnostic-block.symptom-block {
@@ -3328,6 +3386,14 @@
   box-shadow: 4px 4px 0 var(--color-ink);
   display: flex;
   flex-direction: column;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+.magazine-lead-story:hover {
+  background: var(--color-paper-3);
+  box-shadow: 6px 6px 0 var(--color-ink);
 }
 
 .magazine-lead-title {
@@ -3362,13 +3428,19 @@
   gap: var(--space-2xs);
   text-decoration: none;
   color: var(--color-ink);
-  transition-property: background-color;
+  transition-property: background-color, border-color, box-shadow;
   transition-duration: var(--dur-micro);
   transition-timing-function: var(--ease-out);
 }
 
 .magazine-dossier-card:hover {
   background: var(--color-paper-2);
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.magazine-dossier-card:hover .magazine-dossier-title {
+  color: var(--color-accent);
 }
 
 .magazine-dossier-title {
@@ -3406,6 +3478,21 @@
   box-shadow: 4px 4px 0 var(--color-ink);
   display: flex;
   flex-direction: column;
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+.style-anatomy-card:hover {
+  background: var(--color-paper-3);
+  border-color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.style-anatomy-card:hover .style-card-footer .btn-secondary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
 }
 
 .style-card-header {
