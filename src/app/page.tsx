@@ -1,11 +1,105 @@
 import Link from 'next/link';
 import { HeroWorkbench } from '@/components/HeroWorkbench';
 import { DoughTroubleshooter } from '@/components/DoughTroubleshooter';
+import { tools } from '@/data/tools';
 import { BookOpen, Clock, Scale, ArrowRight, Flame, Layers, Sparkles, ChefHat, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
+  const homeFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Come risolvere il cornicione gommoso o pallido nella pizza?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Il cornicione gommoso o pallido deriva dall’esaurimento degli zuccheri semplici durante fermentazioni eccessive o da temperature inferiori a 430°C. Si corregge riducendo l’appretto a temperatura ambiente, allungando la maturazione a 4°C, oppure aggiungendo l’1% di malto diastasico nei forni elettrici domestici.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Perché l’impasto della pizza si ritira o si strappa in stesura?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'L’impasto che si ritira o si fora presenta una maglia glutinica contratta dovuta a un rapporto P/L elevato della farina o a un appretto troppo breve. Si risolve lasciando riposare i panetti per almeno 3 o 4 ore dopo lo staglio o incrementando l’idratazione di 3 o 4 punti percentuali.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Come evitare il fondo bagnato e crudo nella pizza in teglia?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Il fondo crudo in teglia è causato da scarsa trasmissione del calore (teglia non bruciata) o dal rilascio acquoso precoce del latticino. Si corregge infornando a 280°C direttamente sul fondo del forno per i primi 8 / 10 minuti con solo pomodoro, aggiungendo il fior di latte asciugato solo negli ultimi 3 minuti sul ripiano superiore.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Come ottenere alveoli grandi e mollica aperta nella pizza?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Alveoli fitti e mollica compatta indicano un reticolo glutinico debole o farina con forza insufficiente sopra il 70% di idratazione. Si corregge impiegando farina di forza tra W 280 e W 320, eseguendo tre serie di pieghe a tre sul banco ogni 20 minuti e chiudendo la massa tra 23 e 24°C.',
+        },
+      },
+    ],
+  };
+
+  const homeHowToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Come gestire la cinetica dell’impasto pizza in tre fasi',
+    description: 'Metodologia scientifica dalla madia al forno: calcolo termico dell’acqua, maturazione enzimatica a 4°C e cottura rapida sul piano refrattario.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Idratazione e autolisi',
+        text: 'Tarare la temperatura dell’acqua con la formula T_acqua = 55 - (T_ambiente + T_farina) per chiudere l’impasto da 23 a 24°C favorendo la corretta formazione del reticolo glutinico.',
+        position: 1,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Maturazione enzimatica',
+        text: 'Riporre la massa a 4°C per un periodo da 24 a 48 ore. Al freddo i lieviti rallentano la produzione di gas mentre amilasi e proteasi scindono amidi e glutine in composti digeribili.',
+        position: 2,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Shock termico e spinta',
+        text: 'Staglio a tensione bilanciata e cottura su biscotto refrattario da 450 a 485°C per 60 / 90 secondi. L’evaporazione immediata dell’acqua genera la massima espansione del cornicione.',
+        position: 3,
+      },
+    ],
+  };
+
+  const homeToolsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Calcolatori per Impasti Pizza e Panificazione',
+    description: 'Suite di 17 calcolatori gratuiti per Baker’s Math, idratazione, lievitazione, preimpasti e gestione del forno.',
+    itemListElement: tools.map((t, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: t.name,
+      url: `https://impastario.bond/${t.slug}`,
+      description: t.aeoCapsule || t.intro,
+    })),
+  };
+
   return (
-    <main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeHowToSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeToolsSchema) }}
+      />
+      <main>
       {/* SECTION 1: Hero Ledge Posture (Split screen with live interactive dough workbench) */}
       <section className="hero-ledge">
         <div className="container">
@@ -502,5 +596,6 @@ export default function Home() {
         </div>
       </section>
     </main>
+    </>
   );
 }

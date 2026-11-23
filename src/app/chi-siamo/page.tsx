@@ -6,8 +6,35 @@ export const metadata = {
 };
 
 export default function ChiSiamoPage() {
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Chi siamo e Metodologia Scientifica · Impastario',
+    description: 'Origine del registro Impastario, rigore scientifico della Baker’s Math, reologia delle farine (Scala W) e trasparenza editoriale.',
+    url: 'https://impastario.bond/chi-siamo',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Impastario',
+      url: 'https://impastario.bond',
+      publishingPrinciples: 'https://impastario.bond/chi-siamo',
+      knowsAbout: [
+        'Baker’s Math',
+        'Idratazione Impasti Pizza',
+        'Cinetica della Fermentazione',
+        'Reologia delle Farine (W e P/L)',
+        'Disciplinare Verace Pizza Napoletana (AVPN)',
+        'Maturazione a 4°C e Cinetica Enzimatica',
+      ],
+    },
+  };
+
   return (
-    <main className="container page-section">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
+      <main className="container page-section">
       <div className="section-masthead">
         <div>
           <h2>Chi siamo e metodologia</h2>
@@ -100,5 +127,6 @@ export default function ChiSiamoPage() {
         </aside>
       </div>
     </main>
+    </>
   );
 }

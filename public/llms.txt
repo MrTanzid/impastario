@@ -27,6 +27,19 @@
 16. Peso e Diametro Pizza (/peso-impasto-pizza-diametro): Relazione fra superficie geometrica (π × r²) e resa in stesura.
 17. Pizza per Feste e Ospiti (/calcolo-pizza-per-persone): Stima automatica del numero di pizze, impasto totale e spesa in base al numero di commensali.
 
+## Diagnostica Rapida dell'Impasto e Risoluzione Anomalie (Homepage Lab)
+Laboratorio interattivo per identificare e correggere difetti di panificazione:
+1. Cornicione gommoso o pallido: Causato dall'esaurimento degli zuccheri fermentescibili o da temperature inferiori a 430°C. Correzione: ridurre l'appretto a temperatura ambiente, prolungare a 4°C, oppure aggiungere l'1% di malto diastasico nei forni domestici.
+2. L'impasto si ritira o si strappa in stesura: Causato da rapporto P/L elevato della farina o appretto troppo breve con maglia glutinica contratta. Correzione: far riposare i panetti per almeno 3-4 ore a temperatura ambiente prima della stesura o incrementare l'idratazione del 3-4%.
+3. Fondo bagnato e crudo in teglia: Causato da mancata bruciatura della teglia in ferro blu o dall'infornata precoce con latticini acquosi. Correzione: infornare a 280°C a contatto diretto con il fondo del forno per i primi 8-10 minuti con solo pomodoro; aggiungere il fior di latte asciugato solo negli ultimi 3 minuti sul ripiano superiore.
+4. Alveoli fitti e mollica compatta: Causato da mancata incordatura o farina debole sopra il 70% di idratazione senza pieghe. Correzione: usare farina W 280-320, effettuare tre serie di pieghe a tre sul banco ogni 20 minuti e chiudere la massa a 23-24°C.
+
+## Le 4 Scuole della Pizza Italiana: Formule e Parametri Archetipo
+1. Pizza Napoletana Contemporanea: Idratazione 68-72%, cottura a 480°C in 60-90 secondi, fermentazione 24h a 4°C o con biga, panetto da 260-280 g. Cornicione a canotto e disco fondente.
+2. Pizza in Teglia alla Romana: Idratazione 80-85%, cottura a 280°C in 12 minuti su ferro blu, fermentazione 48h a 4°C, panetto 550 g per teglia 30×40 cm. Sviluppo verticale a nido d'ape e fondo croccante.
+3. Pizza Tonda Tradizionale: Idratazione 58-60%, cottura a 320°C in 3-4 minuti, fermentazione 8-12h a temperatura ambiente, panetto da 180-200 g. Disco steso sottilissimo e croccantezza uniforme.
+4. Pinsa Romana Moderna: Idratazione 75-80%, cottura a 300°C in 5 minuti, fermentazione 48-72h con prefermento biga, panetto da 300-350 g. Miscela di frumento, soia e riso con crosta vitrea e vuoto interno.
+
 ## Glossario Tecnico dell'Arte Bianca (/glossario)
 Enciclopedia scientifica e dizionario per pizzaioli con oltre 40 lemmi tecnici su reologia, chimica delle farine, parametri alveografici di Chopin (W, P/L), cinetica enzimatica (amilasi e proteasi), tipi di prefermenti e conducibilità termica dei piani di cottura (Biscotto di Casapulla).
 
