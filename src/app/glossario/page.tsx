@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: 'https://impastario.bond/glossario',
     images: [
       {
-        url: '/og-image.svg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Glossario della Pizza · Impastario',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Glossario Tecnico della Pizza · Impastario',
     description: 'Dizionario scientifico per pizzaioli: definizioni, parametri e formule operative.',
-    images: ['/og-image.svg'],
+    images: ['/og-image.png'],
   },
 };
 
@@ -81,7 +81,7 @@ export default function GlossaryPage() {
       <main className="container page-section">
         <div className="section-masthead">
           <div>
-            <h2>Glossario Tecnico della Pizza</h2>
+            <h1>Glossario Tecnico della Pizza</h1>
             <p className="section-desc">
               Dizionario scientifico ed enciclopedia pratica per pizzaioli e appassionati dell’arte bianca.
             </p>

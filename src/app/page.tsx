@@ -181,7 +181,7 @@ export default function Home() {
               <Link href="/calcolo-biga-pizza" className="ribbon-chip ribbon-chip-tertiary">
                 <span>Biga 100%</span>
               </Link>
-              <Link href="/calcolo-pizza-in-teglia" className="ribbon-chip ribbon-chip-secondary">
+              <Link href="/calcolo-impasto-pizza-in-teglia" className="ribbon-chip ribbon-chip-secondary">
                 <span>Pizza in teglia</span>
               </Link>
               <Link href="/calcolo-lievito-pizza" className="ribbon-chip ribbon-chip-secondary">
@@ -281,7 +281,7 @@ export default function Home() {
                   <span className="dense-row-title">Peso panetto ideale per diametro</span>
                   <span className="dense-row-arrow">Apri</span>
                 </Link>
-                <Link href="/calcolo-pizza-in-teglia" className="dense-ledger-row">
+                <Link href="/calcolo-impasto-pizza-in-teglia" className="dense-ledger-row">
                   <span className="dense-row-title">Pizza in teglia per misure in centimetri</span>
                   <span className="dense-row-arrow">Apri</span>
                 </Link>
@@ -365,7 +365,7 @@ export default function Home() {
               </p>
             </div>
             <Link className="btn btn-secondary btn-small" href="/blog">
-              Tutti i 6 articoli
+              Tutti i 13 articoli
             </Link>
           </div>
 
@@ -399,24 +399,24 @@ export default function Home() {
 
             {/* Right 40%: Vertical Stack of Compact Dossiers */}
             <div className="magazine-dossier-stack">
-              <Link href="/blog/guida-idratazioni-alte-oltre-75" className="magazine-dossier-card">
-                <h4 className="magazine-dossier-title">Guida alle idratazioni alte oltre il 75%</h4>
+              <Link href="/blog/farina-0-o-00-per-pizza-differenze-forza-w" className="magazine-dossier-card">
+                <h4 className="magazine-dossier-title">Farina 0 o 00 per pizza: differenze e forza W</h4>
                 <p className="magazine-dossier-desc">
-                  Incordatura progressiva, laminazione sul banco e pieghe di rinforzo per evitare che l’impasto collassi.
+                  Cosa cambia tra raffinazione, proteine e tenuta alle lunghe lievitazioni in frigo.
                 </p>
               </Link>
 
-              <Link href="/blog/biga-vs-poolish-guida-completa" className="magazine-dossier-card">
-                <h4 className="magazine-dossier-title">Biga contro Poolish: guida comparativa</h4>
+              <Link href="/blog/autolisi-pizza-cos-e-tempi-e-come-farla" className="magazine-dossier-card">
+                <h4 className="magazine-dossier-title">Autolisi nella pizza: tempi e procedura</h4>
                 <p className="magazine-dossier-desc">
-                  Preimpasto solido o liquido: acidità acetica contro acidità lattica nella spinta del cornicione.
+                  Il riposo farina e acqua che abbatte i tempi di incordatura ed evita strappi in stesura.
                 </p>
               </Link>
 
-              <Link href="/blog/temperatura-acqua-regola-del-55" className="magazine-dossier-card">
-                <h4 className="magazine-dossier-title">La Regola del 55 e la temperatura dell’acqua</h4>
+              <Link href="/blog/come-stendere-pizza-senza-bucarla-e-senza-farla-ritirare" className="magazine-dossier-card">
+                <h4 className="magazine-dossier-title">Stendere la pizza senza bucarla o farla ritirare</h4>
                 <p className="magazine-dossier-desc">
-                  La formula dei tre fattori per chiudere la massa da 23 a 24°C considerando ambiente, farina e attrito della spirale.
+                  Come riconoscere il panetto pronto ed eliminare l’effetto elastico a molla sul banco.
                 </p>
               </Link>
             </div>
@@ -510,7 +510,7 @@ export default function Home() {
               </div>
 
               <div className="style-card-footer">
-                <Link href="/calcolo-pizza-in-teglia" className="btn btn-secondary btn-small">
+                <Link href="/calcolo-impasto-pizza-in-teglia" className="btn btn-secondary btn-small">
                   <span>Calcola dosi teglia</span>
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>

@@ -50,22 +50,41 @@ export function GlossaryClient({terms}: {terms: GlossaryTerm[]}) {
         </div>
 
         <div className="category-chips-row" role="tablist" aria-label="Categorie glossario">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === cat}
-              className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat, idx) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                id={`glossary-tab-${idx}`}
+                type="button"
+                role="tab"
+                tabIndex={isSelected ? 0 : -1}
+                aria-selected={isSelected}
+                aria-controls="glossary-results-panel"
+                className={`filter-chip ${isSelected ? 'active' : ''}`}
+                onClick={() => setSelectedCategory(cat)}
+                onKeyDown={(e) => {
+                  let nextIdx: number | null = null;
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % categories.length;
+                  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + categories.length) % categories.length;
+                  else if (e.key === 'Home') nextIdx = 0;
+                  else if (e.key === 'End') nextIdx = categories.length - 1;
+                  if (nextIdx !== null) {
+                    e.preventDefault();
+                    setSelectedCategory(categories[nextIdx]);
+                    document.getElementById(`glossary-tab-${nextIdx}`)?.focus();
+                  }
+                }}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Results Header */}
+      <div id="glossary-results-panel" role="tabpanel">
+        {/* Results Header */}
       <div style={{marginBottom: 'var(--space-md)', fontSize: 'var(--text-xs)', color: 'var(--color-muted)'}}>
         Trovati {filtered.length} termini tecnici su {terms.length}
       </div>
@@ -113,6 +132,7 @@ export function GlossaryClient({terms}: {terms: GlossaryTerm[]}) {
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 }

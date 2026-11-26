@@ -10,7 +10,7 @@ export default function TerminiPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Termini e condizioni</h2>
+          <h1>Termini e condizioni</h1>
           <p className="section-desc">
             Condizioni di accesso, utilizzo dei calcolatori e tutela della proprietà intellettuale.
           </p>

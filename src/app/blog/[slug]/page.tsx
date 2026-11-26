@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import type {Metadata} from 'next';
-import {blogArticles, getSortedBlogArticles} from '@/data/blog';
+import {blogArticles, getSortedBlogArticles, parseBlogDate} from '@/data/blog';
 import {ReadingProgressBar} from '@/components/ReadingProgressBar';
 import {TableOfContents} from '@/components/TableOfContents';
 import {ShareButtons} from '@/components/ShareButtons';
@@ -21,20 +21,24 @@ export async function generateMetadata({
   const article = blogArticles.find((a) => a.slug === slug);
   if (!article) return {title: 'Articolo non trovato'};
 
+  const title = article.seoTitle || article.title;
+  const description = article.seoDescription || article.subtitle;
+
   return {
-    title: article.title,
-    description: article.subtitle,
+    title,
+    description,
     alternates: {
       canonical: `/blog/${article.slug}`,
     },
     openGraph: {
-      title: `${article.title} · Impastario`,
-      description: article.subtitle,
+      title: `${title} · Impastario`,
+      description,
       type: 'article',
+      locale: 'it_IT',
       url: `https://impastario.bond/blog/${article.slug}`,
       images: [
         {
-          url: '/og-image.svg',
+          url: '/og-image.png',
           width: 1200,
           height: 630,
           alt: `${article.title} · Impastario`,
@@ -43,9 +47,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${article.title} · Impastario`,
-      description: article.subtitle,
-      images: ['/og-image.svg'],
+      title: `${title} · Impastario`,
+      description,
+      images: ['/og-image.png'],
     },
   };
 }
@@ -59,25 +63,34 @@ export default async function BlogPostPage({
   const article = blogArticles.find((a) => a.slug === slug);
   if (!article) notFound();
 
+  const publishedIso = new Date(parseBlogDate(article.date) || Date.UTC(2026, 10, 18))
+    .toISOString()
+    .slice(0, 10);
+  const modifiedIso = article.dateUpdated
+    ? new Date(parseBlogDate(article.dateUpdated) || Date.UTC(2026, 10, 26)).toISOString().slice(0, 10)
+    : '2026-11-26';
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
-    description: article.subtitle,
+    description: article.seoDescription || article.subtitle,
     url: `https://impastario.bond/blog/${article.slug}`,
-    datePublished: '2026-11-18',
-    dateModified: '2026-11-21',
+    inLanguage: 'it-IT',
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
+    image: 'https://impastario.bond/og-image.png',
     author: {
       '@type': 'Organization',
-      name: 'Impastario',
-      url: 'https://impastario.bond',
+      name: 'Redazione Tecnica Impastario',
+      url: 'https://impastario.bond/chi-siamo',
     },
     publisher: {
       '@type': 'Organization',
       name: 'Impastario',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://impastario.bond/icon.svg',
+        url: 'https://impastario.bond/logo-512x512.png',
       },
     },
     mainEntityOfPage: {
@@ -111,10 +124,26 @@ export default async function BlogPostPage({
     ],
   };
 
+  const faqSchema =
+    article.faqs && article.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: article.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
+          })),
+        }
+      : null;
+
   const categoryVariant =
-    article.category === 'Fermentazione'
+    article.category === 'Fermentazione' || article.category === 'Lievitazione'
       ? 'is-secondary'
-      : article.category === 'Preimpasti'
+      : article.category === 'Preimpasti' || article.category === 'Farine e reologia'
       ? 'is-tertiary'
       : 'is-accent';
 
@@ -122,6 +151,8 @@ export default async function BlogPostPage({
     .filter((a) => a.slug !== article.slug)
     .sort((a, b) => (a.category === article.category ? -1 : b.category === article.category ? 1 : 0))
     .slice(0, 3);
+
+  const primaryTool = article.relatedTools?.[0];
 
   return (
     <>
@@ -133,9 +164,14 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbSchema)}}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: JSON.stringify(faqSchema)}}
+        />
+      )}
       <ReadingProgressBar />
       <main className="container page-section">
-        {/* Full-Width Masthead Header: Title, Subtitle, Metadata & Share */}
         <header className="article-hero-masthead">
           <div className="article-nav-strip">
             <Link href="/blog" className="article-back-link">
@@ -152,7 +188,7 @@ export default async function BlogPostPage({
             <div className="article-meta-row">
               <div className="blog-meta-item">
                 <Calendar size={14} aria-hidden="true" />
-                <span>{article.date}</span>
+                <span>{article.dateUpdated ? `Aggiornato: ${article.dateUpdated}` : article.date}</span>
               </div>
               <div className="blog-meta-item">
                 <Clock size={14} aria-hidden="true" />
@@ -163,12 +199,17 @@ export default async function BlogPostPage({
           </div>
         </header>
 
-        {/* 2-Column Editorial Grid: Content on Left, Sticky Technical Sidebar on Right */}
+        {/* Front-loaded Direct Answer Capsule for readers, Featured Snippets & AI Overviews */}
+        {article.quickAnswer && (
+          <aside className="aeo-answer-capsule" aria-label="Risposta diretta e sintesi operativa" style={{marginBottom: 'var(--space-xl)'}}>
+            <div className="capsule-badge">Risposta rapida · Sintesi tecnica</div>
+            <p className="capsule-text">{article.quickAnswer}</p>
+          </aside>
+        )}
+
         <div className="article-editorial-grid">
           <div className="article-main-column">
-            {/* Main Reading Content */}
             <article className="article-content-layout">
-              {/* Sections */}
               {article.sections.map((sec) => (
                 <section id={sec.id} key={sec.id} className="article-section-block">
                   <h2 className="article-section-heading">{sec.heading}</h2>
@@ -185,7 +226,40 @@ export default async function BlogPostPage({
                 </section>
               ))}
 
-              {/* Interactive Table feature */}
+              {/* Article-specific Structured Comparison Table */}
+              {article.comparisonTable && (
+                <section className="article-section-block">
+                  <h2 className="article-section-heading">{article.comparisonTable.caption}</h2>
+                  <div className="interactive-table-card">
+                    <div className="table-scroll-wrapper" tabIndex={0} aria-label={article.comparisonTable.caption}>
+                      <table className="baker-table">
+                        <thead>
+                          <tr>
+                            {article.comparisonTable.headers.map((h) => (
+                              <th scope="col" key={h}>
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {article.comparisonTable.rows.map((row, idx) => (
+                            <tr key={idx}>
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className={cIdx === 0 ? 'table-cell-lead' : undefined}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* Interactive Flour Matrix */}
               {article.hasTable && (
                 <section className="article-section-block">
                   <h2 className="article-section-heading">Matrice interattiva farine e parametri di assorbimento</h2>
@@ -196,42 +270,85 @@ export default async function BlogPostPage({
                 </section>
               )}
 
-              {/* Bottom Calculator Callout */}
+              {/* Visible FAQs matching FAQPage JSON-LD */}
+              {article.faqs && article.faqs.length > 0 && (
+                <section className="article-section-block">
+                  <h2 className="article-section-heading">Domande frequenti</h2>
+                  <div className="faq-grid">
+                    {article.faqs.map((faq, idx) => (
+                      <div key={idx} className="faq-card-item">
+                        <h3>{faq.q}</h3>
+                        <p>{faq.a}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Primary Sources & Editorial Verification */}
+              {article.sources && article.sources.length > 0 && (
+                <section className="article-section-block">
+                  <h2 className="article-section-heading">Fonti e riferimenti tecnici</h2>
+                  <ul>
+                    {article.sources.map((src) => (
+                      <li key={src.label}>
+                        <strong>{src.label}:</strong> {src.note}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {/* Contextual Bottom Calculator Callout */}
               <div className="article-footer-tools">
                 <div className="article-calculator-callout">
                   <div className="calc-callout-text">
-                    <h3>Applica i calcoli al tuo impasto</h3>
-                    <p>Usa i nostri 17 calcolatori gratuiti per dosare farina, lievito e acqua al grammo.</p>
+                    <h3>{primaryTool ? primaryTool.label : 'Applica i calcoli al tuo impasto'}</h3>
+                    <p>
+                      {primaryTool
+                        ? primaryTool.reason
+                        : 'Usa i nostri 17 calcolatori gratuiti per dosare farina, lievito e acqua al grammo.'}
+                    </p>
                   </div>
-                  <Link href="/calcolatori" className="btn btn-secondary btn-small">
+                  <Link
+                    href={primaryTool ? `/${primaryTool.slug}` : '/calcolatori'}
+                    className="btn btn-secondary btn-small"
+                  >
                     <Calculator size={14} aria-hidden="true" />
-                    <span>Apri i calcolatori</span>
+                    <span>{primaryTool ? 'Apri calcolatore' : 'Apri i calcolatori'}</span>
                   </Link>
                 </div>
               </div>
             </article>
           </div>
 
-          {/* Sticky Sidebar aligned alongside content */}
           <aside className="article-sidebar-column">
             <div className="article-sidebar-sticky">
-              {/* Technical Brief & Key Takeaways Card */}
-              <aside className="article-takeaway-card" aria-label="Scheda tecnica e sintesi operativa">
+              <aside className="article-takeaway-card" aria-label="Scheda tecnica e strumenti correlati">
                 <div className="summary-card-header">
                   <span className={`tool-category-tag ${categoryVariant}`}>{article.category}</span>
-                  <span className="summary-card-label">Sintesi Tecnica</span>
+                  <span className="summary-card-label">Strumenti Correlati</span>
                 </div>
-                <h3 className="summary-card-title">Parametri scientifici e sintesi operativa</h3>
-                <ul className="summary-card-list">
-                  <li>Formule basate sulla percentuale del panettiere (Baker’s Math)</li>
-                  <li>Parametri calibrati su farina di forza e controllo termico</li>
-                  <li>Calcolo immediato senza registrazione né cookie invasivi</li>
-                </ul>
-                <div style={{marginTop: 'var(--space-md)'}}>
+                <h3 className="summary-card-title">Applica subito la formula</h3>
+                {article.relatedTools && article.relatedTools.length > 0 ? (
+                  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)'}}>
+                    {article.relatedTools.map((rt) => (
+                      <Link
+                        key={rt.slug}
+                        href={`/${rt.slug}`}
+                        className="btn btn-secondary btn-small"
+                        style={{width: '100%', justifyContent: 'space-between'}}
+                      >
+                        <span>{rt.label}</span>
+                        <Calculator size={13} aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
                   <Link href="/calcolatori" className="btn btn-secondary btn-small" style={{width: '100%', justifyContent: 'center'}}>
                     Apri i 17 calcolatori dedicati
                   </Link>
-                </div>
+                )}
               </aside>
 
               {article.tableOfContents && article.tableOfContents.length > 0 && (
@@ -239,8 +356,10 @@ export default async function BlogPostPage({
               )}
 
               <div className="sidebar-utility-box">
-                <h4>Calcolo istantaneo</h4>
-                <p>Applica i parametri di questa guida direttamente sul tuo quantitativo di farina.</p>
+                <h4>Metodo e trasparenza</h4>
+                <p>
+                  Contenuto redatto dalla <Link href="/chi-siamo">Redazione Tecnica Impastario</Link> su parametri reologici e Baker&apos;s Math.
+                </p>
                 <Link href="/calcolatori" className="btn btn-secondary btn-small" style={{width: '100%', justifyContent: 'center'}}>
                   Tutti i 17 calcolatori
                 </Link>
@@ -249,7 +368,6 @@ export default async function BlogPostPage({
           </aside>
         </div>
 
-        {/* Related Articles Section */}
         <section className="article-related-section">
           <div className="section-masthead">
             <div>
@@ -259,16 +377,16 @@ export default async function BlogPostPage({
               </p>
             </div>
             <Link href="/blog" className="btn btn-secondary btn-small">
-              Tutti gli articoli
+              Tutti i {blogArticles.length} articoli
             </Link>
           </div>
 
           <div className="blog-articles-grid">
             {relatedArticles.map((rel) => {
               const relCategoryVariant =
-                rel.category === 'Fermentazione'
+                rel.category === 'Fermentazione' || rel.category === 'Lievitazione'
                   ? 'is-secondary'
-                  : rel.category === 'Preimpasti'
+                  : rel.category === 'Preimpasti' || rel.category === 'Farine e reologia'
                   ? 'is-tertiary'
                   : 'is-accent';
 

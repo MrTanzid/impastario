@@ -1,22 +1,43 @@
 'use client';
 
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useRef} from 'react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {Logo} from '@/components/Logo';
 import {Menu, X, Calculator, BookOpen, Layers, Bookmark, Utensils, Heart, Home} from 'lucide-react';
 
+const navItems = [
+  {href: '/', label: 'Home'},
+  {href: '/calcolatori', label: 'Calcolatori'},
+  {href: '/blog', label: 'Blog'},
+  {href: '/guide', label: 'Guide'},
+  {href: '/glossario', label: 'Glossario'},
+  {href: '/ricette', label: 'Ricette'},
+  {href: '/preferiti', label: 'Preferiti'},
+];
+
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstDrawerLinkRef = useRef<HTMLAnchorElement>(null);
+  const wasOpenRef = useRef(false);
 
   // Close drawer on path change
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
-  // Close drawer on Escape key
+  // Close drawer on Escape key and manage focus
   useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      firstDrawerLinkRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleRef.current?.focus();
+    }
+
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape' && isOpen) {
         setIsOpen(false);
@@ -26,25 +47,35 @@ export function SiteHeader() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
+  function isActiveLink(href: string) {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   return (
     <header className="site-header">
       <div className="container">
         <nav className="nav-row" aria-label="Navigazione principale">
           <Logo href="/" />
 
-          {/* Desktop Navigation Links */}
           <div className="nav-links nav-links-desktop">
-            <Link className="nav-link" href="/">Home</Link>
-            <Link className="nav-link" href="/calcolatori">Calcolatori</Link>
-            <Link className="nav-link" href="/blog">Blog</Link>
-            <Link className="nav-link" href="/guide">Guide</Link>
-            <Link className="nav-link" href="/glossario">Glossario</Link>
-            <Link className="nav-link" href="/ricette">Ricette</Link>
-            <Link className="nav-link" href="/preferiti">Preferiti</Link>
+            {navItems.map((item) => {
+              const active = isActiveLink(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  className={`nav-link ${active ? 'is-active' : ''}`}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Mobile Navigation Toggle Button */}
           <button
+            ref={toggleRef}
             type="button"
             className="mobile-nav-toggle"
             onClick={() => setIsOpen(!isOpen)}
@@ -57,11 +88,16 @@ export function SiteHeader() {
           </button>
         </nav>
 
-        {/* Mobile Navigation Drawer */}
         {isOpen && (
-          <div id="mobile-nav-drawer" className="mobile-nav-drawer" role="dialog" aria-label="Menu navigazione mobile">
+          <div
+            id="mobile-nav-drawer"
+            className="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu navigazione mobile"
+          >
             <div className="mobile-nav-list">
-              <Link className="mobile-nav-item" href="/" onClick={() => setIsOpen(false)}>
+              <Link ref={firstDrawerLinkRef} className="mobile-nav-item" href="/" onClick={() => setIsOpen(false)}>
                 <Home size={16} aria-hidden="true" />
                 <span>Home</span>
               </Link>

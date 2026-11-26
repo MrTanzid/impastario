@@ -1,10 +1,11 @@
-import type { Metadata, Viewport } from 'next';
+import type {Metadata, Viewport} from 'next';
 import Script from 'next/script';
 import Link from 'next/link';
-import { Logo } from '@/components/Logo';
-import { SiteHeader } from '@/components/SiteHeader';
-import { BackToTop } from '@/components/BackToTop';
-import { CommandMenu } from '@/components/CommandMenu';
+import {Logo} from '@/components/Logo';
+import {SiteHeader} from '@/components/SiteHeader';
+import {BackToTop} from '@/components/BackToTop';
+import {CommandMenu} from '@/components/CommandMenu';
+import {ConsentBanner} from '@/components/ConsentBanner';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -17,11 +18,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://impastario.bond'),
   title: {
-    default: 'Impastario · Registro & Calcolatori per la Pizza | Pizza Dough Calculator',
+    default: 'Impastario · Calcolatore Impasto Pizza e Lievitazione',
     template: '%s · Impastario',
   },
-  description: 'Registro italiano e calcolatori gratuiti per impasti, idratazione, lievitazione, preimpasti e gestione del forno. Free professional pizza dough calculator, baker’s math, fermentation and hydration tools.',
-  keywords: 'calcolatore pizza, pizza dough calculator, idratazione pizza, pizza hydration calculator, lievitazione pizza, pizza fermentation calculator, biga pizza calculator, poolish calculator, baker math, lievito madre pizza, sourdough pizza dough, peso panetto, dough ball weight, teglia alla romana, pizza pan calculator',
+  description:
+    'Suite italiana gratuita di 17 calcolatori per impasto pizza: idratazione, dosi lievito, orari a ritroso, biga, poolish, lievito madre e teglia romana al grammo.',
   alternates: {
     canonical: './',
   },
@@ -29,8 +30,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'it_IT',
     siteName: 'Impastario',
-    title: 'Impastario · Registro & Calcolatori per la Pizza',
-    description: 'Registro di precisione per impasti, idratazione, lievitazione e cottura della pizza.',
+    title: 'Impastario · Calcolatore Impasto Pizza e Lievitazione',
+    description:
+      'Calcoli al grammo per impasti pizza, idratazione, maturazione a freddo e gestione del forno.',
     url: 'https://impastario.bond',
     images: [
       {
@@ -38,35 +40,26 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'Impastario · Registro & Calcolatori per la Pizza',
-      },
-      {
-        url: '/og-image.svg',
-        width: 1200,
-        height: 630,
-        type: 'image/svg+xml',
-        alt: 'Impastario · Registro & Calcolatori per la Pizza',
+        alt: 'Impastario · Calcolatore Impasto Pizza e Lievitazione',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Impastario · Registro & Calcolatori per la Pizza',
+    title: 'Impastario · Calcolatore Impasto Pizza',
     description: 'Calcoli al grammo per impasti pizza, idratazione e maturazione.',
     images: ['/og-image.png'],
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512x512.png', sizes: '512x512', type: 'image/png' },
+      {url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon'},
+      {url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png'},
+      {url: '/icon.svg', type: 'image/svg+xml'},
+      {url: '/icon-192x192.png', sizes: '192x192', type: 'image/png'},
+      {url: '/icon-512x512.png', sizes: '512x512', type: 'image/png'},
     ],
     shortcut: '/favicon.ico',
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'}],
   },
   manifest: '/manifest.webmanifest',
   robots: {
@@ -82,7 +75,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="it">
       <head>
@@ -92,7 +85,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        {/* Brand identity protection against browser auto-translation */}
         <meta name="application-name" content="Impastario" translate="no" className="notranslate" />
         <meta name="apple-mobile-web-app-title" content="Impastario" translate="no" className="notranslate" />
         <meta property="og:site_name" content="Impastario" translate="no" className="notranslate" />
@@ -119,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@type': 'Organization',
                   '@id': 'https://impastario.bond/#organization',
                   name: 'Impastario',
-                  alternateName: ['Impastario Pizza Tools', 'Pizza Dough Calculator'],
+                  alternateName: ['Impastario Calcolatore Pizza'],
                   url: 'https://impastario.bond',
                   logo: {
                     '@type': 'ImageObject',
@@ -131,17 +123,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     height: 512,
                   },
                   image: 'https://impastario.bond/logo-512x512.png',
-                  description: 'Registro di calcolo e formule scientifiche per la panificazione e la pizza italiana. Free precision pizza dough calculator and baker’s math tools.',
+                  description: 'Registro di calcolo e formule scientifiche per la panificazione e la pizza italiana.',
                   email: 'contact@impastario.bond',
                 },
                 {
                   '@type': 'WebSite',
                   '@id': 'https://impastario.bond/#website',
                   url: 'https://impastario.bond',
-                  name: 'Impastario · Registro & Calcolatori per la Pizza',
-                  alternateName: ['Impastario', 'Pizza Dough Calculator', 'Calcolatore Pizza'],
-                  publisher: { '@id': 'https://impastario.bond/#organization' },
-                  inLanguage: ['it-IT', 'en-US'],
+                  name: 'Impastario · Calcolatore Impasto Pizza',
+                  alternateName: ['Impastario', 'Calcolatore Pizza'],
+                  publisher: {'@id': 'https://impastario.bond/#organization'},
+                  inLanguage: 'it-IT',
                   potentialAction: {
                     '@type': 'SearchAction',
                     target: 'https://impastario.bond/calcolatori?q={search_term_string}',
@@ -154,21 +146,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {/* Google Analytics / Google Tag Manager */}
+        {/* Google Consent Mode v2 default + Google Tag Manager */}
+        <Script id="google-consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500
+            });
+            gtag('js', new Date());
+          `}
+        </Script>
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-5P9PXBRT"
           strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
 
+        <a href="#contenuto-principale" className="skip-link">
+          Salta al contenuto principale
+        </a>
         <SiteHeader />
 
+        <div id="contenuto-principale" tabIndex={-1} />
         {children}
 
         <footer className="site-footer">
@@ -176,7 +180,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-grid">
               <div className="footer-col">
                 <Logo href="/" />
-                <p className="section-desc" style={{ marginTop: 'var(--space-sm)' }}>
+                <p className="section-desc" style={{marginTop: 'var(--space-sm)'}}>
                   Registro di strumenti per pianificare impasti, idratazione, curve di lievitazione e gestione forno. Nessun account richiesto, ricette salvate localmente nel browser.
                 </p>
               </div>
@@ -211,21 +215,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 © {new Date().getFullYear()} <span className="notranslate" translate="no">Impastario</span> · Formule e registro per la panificazione italiana.
               </div>
               <div className="photo-credits">
-                Fotografie documentarie: <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg" rel="noopener noreferrer" target="_blank">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Pizza_baker_woman_stone_oven_2.jpg" rel="noopener noreferrer" target="_blank">Øyvind Holmstad</a> (CC BY-SA 4.0).
+                Calcoli elaborati localmente nel browser · Metodologia Baker&apos;s Math & Disciplinare AVPN.
               </div>
             </div>
           </div>
         </footer>
 
-        {/* Floating Back to Top Button and Global Command Menu (Cmd+K) */}
         <BackToTop />
         <CommandMenu />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector('[data-slot="' + k + '"]'); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } }; document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`,
-          }}
-        />
+        <ConsentBanner />
       </body>
     </html>
   );

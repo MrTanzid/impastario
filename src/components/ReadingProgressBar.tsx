@@ -1,30 +1,43 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef} from 'react';
 
 export function ReadingProgressBar() {
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    function handleScroll() {
-      const totalScroll = document.documentElement.scrollTop;
+    let rafId = 0;
+
+    function updateProgress() {
+      rafId = 0;
+      const el = fillRef.current;
+      if (!el) return;
+      const totalScroll = document.documentElement.scrollTop || window.scrollY;
       const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (windowHeight > 0) {
-        const currentProgress = totalScroll / windowHeight;
-        setProgress(Math.min(1, Math.max(0, currentProgress)));
+      const ratio = windowHeight > 0 ? Math.min(1, Math.max(0, totalScroll / windowHeight)) : 0;
+      el.style.transform = `scaleX(${ratio})`;
+    }
+
+    function handleScroll() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
       }
     }
 
     window.addEventListener('scroll', handleScroll, {passive: true});
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateProgress();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
     <div className="reading-progress-track" aria-hidden="true">
       <div
+        ref={fillRef}
         className="reading-progress-fill"
-        style={{transform: `scaleX(${progress})`, transformOrigin: 'left'}}
+        style={{transform: 'scaleX(0)', transformOrigin: 'left'}}
       />
     </div>
   );

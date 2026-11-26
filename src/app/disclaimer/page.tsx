@@ -10,7 +10,7 @@ export default function DisclaimerPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Note legali e sicurezza forni</h2>
+          <h1>Note legali e sicurezza forni</h1>
           <p className="section-desc">
             Avvertenze sulla sicurezza termica, allergeni e gestione degli impasti ad alta idratazione.
           </p>

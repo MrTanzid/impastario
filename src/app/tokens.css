@@ -23,8 +23,9 @@
   --color-ink-2: oklch(30% 0.012 50);
   --color-muted: oklch(43% 0.02 62);
   --color-rule: oklch(75% 0.028 82);
+  --color-border-control: oklch(34% 0.014 55);
   /* 3-Color Signature Triad: Pomodoro, Basilico, Oro Crosta */
-  --color-accent: oklch(52% 0.20 32);
+  --color-accent: oklch(48% 0.20 32);
   --color-accent-ink: oklch(98% 0.01 88);
   --color-accent-soft: oklch(93.5% 0.035 32);
   --color-secondary: oklch(43% 0.14 145);
@@ -33,7 +34,7 @@
   --color-tertiary: oklch(48% 0.15 68);
   --color-tertiary-ink: oklch(98% 0.01 88);
   --color-tertiary-soft: oklch(93% 0.04 70);
-  --color-focus: oklch(52% 0.20 32);
+  --color-focus: oklch(48% 0.20 32);
   --font-display: "Six Caps", "Impact", sans-serif;
   --font-display-2: "Bevan", Georgia, serif;
   --font-body: "Archivo Narrow", "Arial Narrow", ui-sans-serif, sans-serif;

@@ -5,7 +5,7 @@ export default function NotFound() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Pagina non trovata</h2>
+          <h1>Pagina non trovata</h1>
           <p className="section-desc">L’indirizzo richiesto non è presente nel registro.</p>
         </div>
       </div>

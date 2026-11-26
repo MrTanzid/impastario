@@ -17,33 +17,56 @@ import {
   Copy,
   Check,
   Undo2,
-  Loader2,
   Share2,
+  Thermometer,
+  Clock,
+  Sparkles,
 } from 'lucide-react';
 import {tools, getSortedTools, categories, Tool} from '@/data/tools';
 import {calculate, Values} from '@/lib/calculate';
 
-const toolIcons = [
-  Wheat,
-  Scale,
-  Scale,
-  Layers,
-  Layers,
-  Utensils,
-  Scale,
-  Utensils,
-  Scale,
-  Flame,
-  Timer,
-  Store,
-  Store,
-  Store,
-  Scale,
-];
+const toolIconsById: Record<string, typeof CalcIcon> = {
+  'peso-panetto': Scale,
+  lievitazione: Timer,
+  idratazione: Scale,
+  teglia: Layers,
+  forno: Flame,
+  farine: Wheat,
+  biga: Layers,
+  poolish: Layers,
+  'convertitore-lievito': CalcIcon,
+  condimenti: Utensils,
+  'food-cost': Store,
+  'temperatura-acqua': Thermometer,
+  maturazione: Clock,
+  diametro: Scale,
+  feste: Utensils,
+  'pianificatore-orari': Clock,
+  'lievito-madre': Sparkles,
+};
+
+function tryCalculate(tool: Tool, values: Values): string[] | null {
+  try {
+    for (const f of tool.fields) {
+      if (f.type === 'text' || f.type === 'select') continue;
+      if (f.type === 'datetime-local') {
+        if (!values[f.key]?.trim()) return null;
+        continue;
+      }
+      if (!values[f.key]?.trim()) return null;
+      const n = Number(values[f.key]);
+      if (!Number.isFinite(n) || n < (f.min ?? 0) || n > (f.max ?? Infinity)) {
+        return null;
+      }
+    }
+    return calculate(tool, values);
+  } catch {
+    return null;
+  }
+}
 
 export function ToolCard({tool}: {tool: Tool}) {
-  const idx = tools.indexOf(tool);
-  const IconComponent = toolIcons[idx] || CalcIcon;
+  const IconComponent = toolIconsById[tool.id] || CalcIcon;
   const categoryVariant =
     tool.category === 'Lievitazione'
       ? 'is-secondary'
@@ -88,9 +111,9 @@ export function Directory() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Registro calcolatori</h2>
+          <h1>Registro calcolatori per pizza</h1>
           <p className="section-desc">
-            Diciassette strumenti di calcolo per impasti, idratazione, lievitazione e servizio.
+            Diciassette strumenti gratuiti di calcolo per impasti, idratazione, lievitazione, preimpasti e gestione del forno.
           </p>
         </div>
         <div className="ledger-label">{list.length} calcolatori pronti</div>
@@ -161,7 +184,7 @@ function load() {
   }
 }
 
-function save(items: any[]) {
+function save(items: unknown[]) {
   try {
     localStorage.setItem(key, JSON.stringify({schemaVersion: 1, data: items}));
     return true;
@@ -174,9 +197,10 @@ function noteRecent(toolId: string) {
   try {
     const raw = localStorage.getItem('pizza_tools_recent_tools');
     const parsed = raw ? JSON.parse(raw) : {data: []};
+    const existing = Array.isArray(parsed.data) ? parsed.data : [];
     const data = [
       {toolId, lastUsedAt: new Date().toISOString()},
-      ...(Array.isArray(parsed.data) ? parsed.data.filter((x: any) => x.toolId !== toolId) : []),
+      ...existing.filter((x: {toolId?: string}) => x.toolId !== toolId),
     ].slice(0, 10);
     localStorage.setItem('pizza_tools_recent_tools', JSON.stringify({schemaVersion: 1, data}));
     localStorage.setItem(
@@ -187,15 +211,23 @@ function noteRecent(toolId: string) {
 }
 
 export function Calculator({tool}: {tool: Tool}) {
-  const [values, setValues] = useState<Values>(() =>
-    Object.fromEntries(tool.fields.map((f) => [f.key, String(f.initial ?? '')]))
+  const defaultValues = useMemo(
+    () => Object.fromEntries(tool.fields.map((f) => [f.key, String(f.initial ?? '')])),
+    [tool]
   );
-  const [result, setResult] = useState<string[] | null>(null);
+
+  const [values, setValues] = useState<Values>(defaultValues);
+  const [result, setResult] = useState<string[] | null>(() => tryCalculate(tool, defaultValues));
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [isCalculating, setIsCalculating] = useState(false);
+  const [isSavingRecipe, setIsSavingRecipe] = useState(false);
+  const [recipeName, setRecipeName] = useState(tool.name);
+
+  // Reverse helper state for idratazione tool (balls x weight -> flour & water)
+  const [ballCount, setBallCount] = useState('4');
+  const [ballWeight, setBallWeight] = useState('270');
 
   // Restore values from deep-link URL query params on mount
   useEffect(() => {
@@ -211,14 +243,59 @@ export function Calculator({tool}: {tool: Tool}) {
         }
       }
       if (hasCustom) {
-        const merged = {...Object.fromEntries(tool.fields.map((f) => [f.key, String(f.initial ?? '')])), ...newVals};
+        const merged = {...defaultValues, ...newVals};
         setValues(merged);
-        try {
-          setResult(calculate(tool, merged));
-        } catch {}
+        const res = tryCalculate(tool, merged);
+        if (res) setResult(res);
       }
     }
-  }, [tool]);
+  }, [tool, defaultValues]);
+
+  function handleFieldChange(fieldKey: string, nextVal: string) {
+    const nextValues = {...values, [fieldKey]: nextVal};
+    setValues(nextValues);
+    setError('');
+    const live = tryCalculate(tool, nextValues);
+    if (live) {
+      setResult(live);
+    }
+  }
+
+  function applyPreset(presetValues: Record<string, string | number>) {
+    const nextValues = {
+      ...defaultValues,
+      ...Object.fromEntries(Object.entries(presetValues).map(([k, v]) => [k, String(v)])),
+    };
+    setValues(nextValues);
+    setError('');
+    setMessage('');
+    const live = tryCalculate(tool, nextValues);
+    if (live) {
+      setResult(live);
+      noteRecent(tool.id);
+    }
+  }
+
+  function applyBallScaling() {
+    const nBalls = Math.max(1, Number(ballCount) || 1);
+    const wBall = Math.max(50, Number(ballWeight) || 270);
+    const targetHyd = Math.max(40, Number(values.target) || 68);
+    const saltPct = Math.max(0, Number(values.salePct) || 2.5);
+    const yeastPct = Math.max(0, Number(values.lievitoPct) || 0.2);
+    const oilPct = Math.max(0, Number(values.olioPct) || 0);
+    const factor = 1 + targetHyd / 100 + saltPct / 100 + yeastPct / 100 + oilPct / 100;
+    const totalDough = nBalls * wBall;
+    const flour = Math.round(totalDough / factor);
+    const water = Math.round((flour * targetHyd) / 100);
+    const nextValues = {...values, farina: String(flour), acqua: String(water)};
+    setValues(nextValues);
+    setError('');
+    const live = tryCalculate(tool, nextValues);
+    if (live) {
+      setResult(live);
+      setMessage(`Scalato per ${nBalls} panetti da ${wBall} g (${totalDough} g totali).`);
+    }
+  }
 
   function shareLink() {
     if (typeof window !== 'undefined') {
@@ -241,24 +318,23 @@ export function Calculator({tool}: {tool: Tool}) {
   function run() {
     try {
       for (const f of tool.fields) {
-        if (f.type === 'text' || f.type === 'datetime-local') continue;
+        if (f.type === 'text' || f.type === 'select') continue;
+        if (f.type === 'datetime-local') {
+          if (!values[f.key]?.trim()) throw Error(`${f.label}: seleziona data e ora.`);
+          continue;
+        }
         if (!values[f.key]?.trim()) throw Error(`${f.label}: inserisci un valore.`);
         const n = Number(values[f.key]);
         if (!Number.isFinite(n) || n < (f.min ?? 0) || n > (f.max ?? Infinity)) {
-          throw Error(`${f.label}: controlla il valore inserito.`);
+          throw Error(`${f.label}: controlla il valore inserito (${f.min ?? 0}–${f.max ?? '∞'}).`);
         }
       }
-      setIsCalculating(true);
-      setTimeout(() => {
-        const r = calculate(tool, values);
-        setResult(r);
-        setError('');
-        setMessage('');
-        setIsCalculating(false);
-        noteRecent(tool.id);
-      }, 100);
+      const r = calculate(tool, values);
+      setResult(r);
+      setError('');
+      setMessage('');
+      noteRecent(tool.id);
     } catch (e) {
-      setIsCalculating(false);
       setError(e instanceof Error ? e.message : 'Controlla i dati inseriti.');
     }
   }
@@ -276,35 +352,47 @@ export function Calculator({tool}: {tool: Tool}) {
     }
   }
 
-  function recipe() {
+  function confirmSaveRecipe() {
     if (!result) {
       setError('Calcola prima i risultati per salvare la ricetta.');
       return;
     }
-    const name = window.prompt('Nome della ricetta (facoltativo):') || tool.name;
     const items = load();
     items.unshift({
       id: crypto.randomUUID(),
-      name,
+      name: recipeName.trim() || tool.name,
       toolId: tool.id,
       inputs: values,
       results: result,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     });
+    setIsSavingRecipe(false);
     setMessage(save(items) ? 'Ricetta salvata nel browser.' : 'Memoria locale non disponibile.');
   }
+
+  const relatedTools = useMemo(() => {
+    if (tool.relatedToolIds && tool.relatedToolIds.length > 0) {
+      const explicit = tool.relatedToolIds
+        .map((id) => tools.find((t) => t.id === id))
+        .filter((t): t is Tool => Boolean(t && t.id !== tool.id));
+      if (explicit.length > 0) return explicit.slice(0, 3);
+    }
+    const sameCategory = tools.filter((t) => t.id !== tool.id && t.category === tool.category);
+    const others = tools.filter((t) => t.id !== tool.id && t.category !== tool.category);
+    return [...sameCategory, ...others].slice(0, 3);
+  }, [tool]);
 
   return (
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>{tool.name}</h2>
+          <h1>{tool.name}</h1>
           <p className="section-desc">{tool.intro}</p>
           <div className="tool-category-tag">{tool.category} · Calcolatore</div>
         </div>
         <Link className="btn btn-secondary btn-small" href="/calcolatori">
-          Tutti i calcolatori
+          Tutti i 17 calcolatori
         </Link>
       </div>
 
@@ -318,6 +406,59 @@ export function Calculator({tool}: {tool: Tool}) {
       <div className="calc-workspace">
         <section className="calc-inputs-pane">
           <h2>Parametri di input</h2>
+
+          {tool.presets && tool.presets.length > 0 && (
+            <div className="calc-presets-block">
+              <div className="calc-presets-label">Preimpostazioni rapide:</div>
+              <div className="filter-chips">
+                {tool.presets.map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    className="filter-chip"
+                    onClick={() => applyPreset(p.values)}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tool.id === 'idratazione' && (
+            <div className="calc-reverse-box">
+              <div className="calc-presets-label">Parti da numero di panetti (opzionale)</div>
+              <div className="calc-reverse-row">
+                <div className="calc-field calc-reverse-field">
+                  <label htmlFor="reverse-balls">Panetti (pz)</label>
+                  <input
+                    id="reverse-balls"
+                    type="number"
+                    min={1}
+                    max={500}
+                    value={ballCount}
+                    onChange={(e) => setBallCount(e.target.value)}
+                  />
+                </div>
+                <div className="calc-field calc-reverse-field">
+                  <label htmlFor="reverse-weight">Peso panetto (g)</label>
+                  <input
+                    id="reverse-weight"
+                    type="number"
+                    min={50}
+                    max={1500}
+                    step={5}
+                    value={ballWeight}
+                    onChange={(e) => setBallWeight(e.target.value)}
+                  />
+                </div>
+                <button type="button" className="btn btn-secondary btn-small" onClick={applyBallScaling}>
+                  Scala farina e acqua
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="calc-fields-grid">
             {tool.fields.map((f) => (
               <div className="calc-field" key={f.key}>
@@ -329,7 +470,7 @@ export function Calculator({tool}: {tool: Tool}) {
                   <select
                     id={f.key}
                     value={values[f.key]}
-                    onChange={(e) => setValues({...values, [f.key]: e.target.value})}
+                    onChange={(e) => handleFieldChange(f.key, e.target.value)}
                   >
                     {f.options?.map((o) => (
                       <option key={o} value={o}>
@@ -346,7 +487,7 @@ export function Calculator({tool}: {tool: Tool}) {
                     max={f.max}
                     step={f.step}
                     value={values[f.key]}
-                    onChange={(e) => setValues({...values, [f.key]: e.target.value})}
+                    onChange={(e) => handleFieldChange(f.key, e.target.value)}
                   />
                 )}
               </div>
@@ -360,38 +501,21 @@ export function Calculator({tool}: {tool: Tool}) {
           )}
 
           <div className="hero-actions" style={{marginTop: 'var(--space-lg)'}}>
-            <button
-              type="button"
-              className="btn"
-              onClick={run}
-              disabled={isCalculating}
-              style={{whiteSpace: 'nowrap'}}
-            >
-              {isCalculating ? (
-                <>
-                  <Loader2 size={15} className="cmd-spin" aria-hidden="true" />
-                  <span>Calcolo…</span>
-                </>
-              ) : (
-                <span>Calcola</span>
-              )}
+            <button type="button" className="btn" onClick={run} style={{whiteSpace: 'nowrap'}}>
+              <span>Calcola</span>
             </button>
             <button
               type="button"
               className="btn btn-secondary btn-small"
               onClick={() => {
-                setResult(null);
+                setValues(defaultValues);
+                setResult(tryCalculate(tool, defaultValues));
                 setError('');
                 setMessage('');
-                setValues(Object.fromEntries(tool.fields.map((f) => [f.key, String(f.initial ?? '')])));
               }}
             >
               <RotateCcw size={14} aria-hidden="true" />
               <span>Azzera</span>
-            </button>
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => window.print()}>
-              <Printer size={14} aria-hidden="true" />
-              <span>Stampa</span>
             </button>
           </div>
         </section>
@@ -400,13 +524,24 @@ export function Calculator({tool}: {tool: Tool}) {
           <h2>Prospetto risultati</h2>
           {result ? (
             <>
-              <div className="calc-result-primary">{result[0]}</div>
-              <div>
-                {result.slice(1).map((r, i) => (
-                  <div className="calc-result-row" key={i}>
-                    <span>{r}</span>
-                  </div>
-                ))}
+              <div className="calc-result-primary num">{result[0]}</div>
+              <div className="calc-result-list">
+                {result.slice(1).map((r, i) => {
+                  const colonIdx = r.indexOf(':');
+                  const hasKv = colonIdx > 0 && colonIdx < r.length - 1;
+                  return (
+                    <div className="calc-result-row num" key={i}>
+                      {hasKv ? (
+                        <>
+                          <span className="calc-result-key">{r.slice(0, colonIdx)}</span>
+                          <span className="calc-result-val">{r.slice(colonIdx + 1).trim()}</span>
+                        </>
+                      ) : (
+                        <span>{r}</span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
               <div className="hero-actions" style={{marginTop: 'var(--space-lg)'}}>
                 <button type="button" className="btn btn-secondary btn-small" onClick={copy}>
@@ -417,7 +552,14 @@ export function Calculator({tool}: {tool: Tool}) {
                   {linkCopied ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
                   <span>{linkCopied ? 'Link copiato' : 'Condividi link'}</span>
                 </button>
-                <button type="button" className="btn btn-secondary btn-small" onClick={recipe}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-small"
+                  onClick={() => {
+                    setRecipeName(tool.name);
+                    setIsSavingRecipe((prev) => !prev);
+                  }}
+                >
                   <Heart size={14} aria-hidden="true" />
                   <span>Salva ricetta</span>
                 </button>
@@ -426,6 +568,25 @@ export function Calculator({tool}: {tool: Tool}) {
                   <span>Stampa scheda</span>
                 </button>
               </div>
+
+              {isSavingRecipe && (
+                <div className="calc-save-inline">
+                  <label htmlFor="recipe-save-name" className="visually-hidden">
+                    Nome della ricetta
+                  </label>
+                  <input
+                    id="recipe-save-name"
+                    type="text"
+                    className="search-input calc-save-input"
+                    placeholder="Nome ricetta (es. Napoletana sabato)"
+                    value={recipeName}
+                    onChange={(e) => setRecipeName(e.target.value)}
+                  />
+                  <button type="button" className="btn btn-small" onClick={confirmSaveRecipe}>
+                    Conferma salvataggio
+                  </button>
+                </div>
+              )}
 
               {/* Printable Production Sheet (Enhanced in Print Mode) */}
               <div className="printable-baker-sheet">
@@ -454,7 +615,7 @@ export function Calculator({tool}: {tool: Tool}) {
             </>
           ) : (
             <p className="section-desc">
-              Imposta le quantità nei campi a sinistra e premi <strong>Calcola risultato</strong> per visualizzare le percentuali e i pesi.
+              Modifica i campi a sinistra o premi <strong>Calcola</strong> per visualizzare le percentuali e i pesi esatti.
             </p>
           )}
 
@@ -511,10 +672,6 @@ export function Calculator({tool}: {tool: Tool}) {
               Ogni calcolo viene normalizzato sul 100% della farina, garantendo la riproducibilità sia per uso domestico che professionale in pizzeria.
             </p>
           </div>
-
-          <div className="ad-editorial-container" aria-label="Spazio editoriale">
-            <span className="ad-editorial-label">Spazio informativo editoriale</span>
-          </div>
         </aside>
       </div>
 
@@ -556,21 +713,20 @@ export function Calculator({tool}: {tool: Tool}) {
           </div>
         </div>
         <div className="tools-grid">
-          {tools
-            .filter((t) => t.id !== tool.id)
-            .slice(0, 3)
-            .map((t) => (
-              <ToolCard key={t.id} tool={t} />
-            ))}
+          {relatedTools.map((t) => (
+            <ToolCard key={t.id} tool={t} />
+          ))}
         </div>
       </section>
     </main>
   );
 }
 
-export function Favorites() {
+export function Favorites({headingLevel = 'h1'}: {headingLevel?: 'h1' | 'h2'}) {
   const [items, setItems] = useState<any[]>([]);
   const [undoItem, setUndoItem] = useState<any | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState('');
 
   useEffect(() => {
     setItems(load());
@@ -596,11 +752,25 @@ export function Favorites() {
     setUndoItem(null);
   }
 
+  function saveRename(id: string) {
+    const next = editingName.trim();
+    if (next) {
+      update(
+        items.map((x) =>
+          x.id === id ? {...x, name: next, updatedAt: new Date().toISOString()} : x
+        )
+      );
+    }
+    setEditingId(null);
+  }
+
+  const Heading = headingLevel;
+
   return (
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Ricette salvate</h2>
+          <Heading>Ricette salvate</Heading>
           <p className="section-desc">
             Le schede restano memorizzate nel tuo browser e non richiedono connessione o account.
           </p>
@@ -637,37 +807,50 @@ export function Favorites() {
                   </div>
                 ))}
               </div>
-              <div className="hero-actions" style={{marginTop: 'var(--space-sm)'}}>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-small"
-                  onClick={() => {
-                    const next = window.prompt('Nuovo nome per la ricetta', it.name);
-                    if (next) {
-                      update(
-                        items.map((x) =>
-                          x.id === it.id ? {...x, name: next, updatedAt: new Date().toISOString()} : x
-                        )
-                      );
-                    }
-                  }}
-                >
-                  Rinomina
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-small"
-                  onClick={() => deleteWithUndo(it.id)}
-                >
-                  Elimina
-                </button>
-                <Link
-                  className="btn btn-small"
-                  href={`/${tools.find((t) => t.id === it.toolId)?.slug || 'calcolatori'}`}
-                >
-                  Ricalcola
-                </Link>
-              </div>
+              {editingId === it.id ? (
+                <div style={{display: 'flex', gap: 'var(--space-xs)', marginTop: 'var(--space-sm)', flexWrap: 'wrap'}}>
+                  <input
+                    type="text"
+                    className="search-input"
+                    style={{flex: 1, minWidth: '140px'}}
+                    value={editingName}
+                    onChange={(e) => setEditingName(e.target.value)}
+                    aria-label="Nuovo nome ricetta"
+                  />
+                  <button type="button" className="btn btn-small" onClick={() => saveRename(it.id)}>
+                    Salva
+                  </button>
+                  <button type="button" className="btn btn-secondary btn-small" onClick={() => setEditingId(null)}>
+                    Annulla
+                  </button>
+                </div>
+              ) : (
+                <div className="hero-actions" style={{marginTop: 'var(--space-sm)'}}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-small"
+                    onClick={() => {
+                      setEditingId(it.id);
+                      setEditingName(it.name);
+                    }}
+                  >
+                    Rinomina
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-small"
+                    onClick={() => deleteWithUndo(it.id)}
+                  >
+                    Elimina
+                  </button>
+                  <Link
+                    className="btn btn-small"
+                    href={`/${tools.find((t) => t.id === it.toolId)?.slug || 'calcolatori'}`}
+                  >
+                    Ricalcola
+                  </Link>
+                </div>
+              )}
             </div>
           ))}
         </div>

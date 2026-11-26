@@ -2,11 +2,16 @@ import {Directory} from '@/components/Site';
 import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
-  title: 'Tutti i calcolatori per la pizza | 17 Pizza Dough Calculators',
-  description: 'Cerca e filtra 17 strumenti gratuiti per impasto, idratazione, lievitazione, orari a ritroso, forno e pizzeria. Free pizza dough calculators with Baker’s Math.',
-  keywords: 'calcolatori pizza, pizza dough calculator, calcolo idratazione pizza, lievitazione pizza, biga calculator, poolish calculator, sourdough pizza, pizza baking schedule',
+  title: 'Tutti i 17 Calcolatori per Impasto Pizza',
+  description: 'Cerca e filtra 17 calcolatori gratuiti per impasto pizza, idratazione, lievitazione, orari a ritroso, biga, poolish, lievito madre e forno.',
   alternates: {
     canonical: '/calcolatori',
+  },
+  openGraph: {
+    title: 'Tutti i 17 Calcolatori per Impasto Pizza · Impastario',
+    description: 'Strumenti gratuiti basati sulla percentuale del panettiere per dosare farina, acqua, lievito e temperatura.',
+    url: 'https://impastario.bond/calcolatori',
+    images: [{url: '/og-image.png', width: 1200, height: 630, alt: 'Tutti i calcolatori pizza · Impastario'}],
   },
 };
 

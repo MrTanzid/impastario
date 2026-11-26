@@ -14,7 +14,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Fermentazione',
     definition: 'La struttura, dimensione e distribuzione delle bolle d’aria (alveoli) all’interno della mollica o del cornicione della pizza cotta, generate dall’anidride carbonica trattenuta dalla maglia glutinica.',
     bakerTip: 'Per un’alveolatura aperta e ariosa, mantieni un’idratazione pari o superiore al 68%, gestisci la fermentazione a freddo e non schiacciare mai il cornicione durante la stesura manuale.',
-    relatedToolSlug: 'calcolo-idratazione-pizza',
+    relatedToolSlug: 'calcolo-idratazione-impasto-pizza',
   },
   {
     slug: 'appretto',
@@ -30,7 +30,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Tecnica di Impasto',
     definition: 'Tecnica di panificazione che consiste nel miscelare solo farina e una quota di acqua (solitamente il 55%), lasciando riposare la massa per 30–120 minuti prima di unire lievito, sale e l’acqua restante. Stimola l’idrolisi proteica e la formazione spontanea del glutine.',
     bakerTip: 'L’autolisi riduce drasticamente i tempi di impastamento meccanico, aumenta l’estensibilità dell’impasto e facilita l’assorbimento di altissime idratazioni (>75%).',
-    relatedToolSlug: 'calcolo-idratazione-pizza',
+    relatedToolSlug: 'calcolo-idratazione-impasto-pizza',
   },
   {
     slug: 'biga',
@@ -70,7 +70,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'La capacità dell’impasto di allungarsi sotto trazione senza rompersi o opporre eccessiva resistenza. È determinata dalla gliadina, una delle due frazioni proteiche che compongono il glutine.',
     bakerTip: 'Un impasto troppo elastico (che torna indietro quando cerchi di allargarlo) necessita di un appretto più lungo o di una farina con rapporto P/L più equilibrato.',
-    relatedToolSlug: 'taglio-farine-forza-w',
+    relatedToolSlug: 'calcolo-miscela-farine-pizza',
   },
   {
     slug: 'farina-di-forza-w',
@@ -78,7 +78,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'Indice alveografico di Chopin che misura l’energia necessaria a rompere una bolla di pasta. Valori W 160–220 indicano farine deboli (biscotti, impasti diretti brevi); W 260–300 farine medie; W 320–400 farine forti per lunghe fermentazioni e preimpasti.',
     bakerTip: 'Non usare farine con W > 350 per impasti da consumare in giornata: risulterebbero gommose e poco digeribili a causa della mancata maturazione enzimatica.',
-    relatedToolSlug: 'taglio-farine-forza-w',
+    relatedToolSlug: 'calcolo-miscela-farine-pizza',
   },
   {
     slug: 'idratazione',
@@ -86,7 +86,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'La percentuale in peso di liquidi (acqua) rispetto al peso totale della farina, considerata sempre come base 100% nella formula del panettiere (Baker’s Math).',
     bakerTip: 'Nella pizza napoletana classica l’idratazione varia dal 60% al 65%; nella pizza in teglia alla romana si spinge dal 75% fino all’85%.',
-    relatedToolSlug: 'calcolo-idratazione-pizza',
+    relatedToolSlug: 'calcolo-idratazione-impasto-pizza',
   },
   {
     slug: 'incordatura',
@@ -94,7 +94,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Tecnica di Impasto',
     definition: 'Il momento esatto in cui le proteine della farina (gliadina e glutenina) formano un reticolo visco-elastico coeso e uniforme che ingloba completamente i liquidi, staccandosi dalle pareti dell’impastatrice.',
     bakerTip: 'Per capire se l’impasto è incordato, esegui il test del velo: preleva un lembo di pasta e allargalo delicatamente; se diventa semitrasparente senza strapparsi, la maglia è formata.',
-    relatedToolSlug: 'temperatura-acqua-impasto',
+    relatedToolSlug: 'calcolo-temperatura-acqua-impasto-pizza',
   },
   {
     slug: 'licoli',
@@ -110,7 +110,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Fermentazione',
     definition: 'Il processo enzimatico (amilasi e proteasi) che scompone gli amidi complessi in zuccheri semplici e le proteine in amminoacidi. Avviene parallelamente alla lievitazione ma richiede tempi più lunghi.',
     bakerTip: 'Il frigorifero a 4°C blocca quasi del tutto l’attività dei lieviti ma lascia lavorare gli enzimi idrolitici, consentendo una maturazione profonda senza rischiare la sovralievitazione.',
-    relatedToolSlug: 'maturazione-in-frigorifero-4-gradi',
+    relatedToolSlug: 'calcolo-orari-impasto-lievitazione-pizza',
   },
   {
     slug: 'pl-rapporto-alveografico',
@@ -118,7 +118,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'Il rapporto tra la tenacità (P, resistenza alla deformazione) e l’estensibilità (L, capacità di allungamento) della farina misurato dall’alveografo di Chopin. Il valore ideale per la pizza è compreso tra 0,50 e 0,65.',
     bakerTip: 'Un P/L superiore a 0,70 indica una farina troppo tenace e dura da stendere; un P/L inferiore a 0,45 denota un impasto debole che tende a cedere e strapparsi.',
-    relatedToolSlug: 'taglio-farine-forza-w',
+    relatedToolSlug: 'calcolo-miscela-farine-pizza',
   },
   {
     slug: 'panetto',
@@ -158,7 +158,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Tecnica di Impasto',
     definition: 'Lo stato ottimale in cui l’impasto raggiunge il perfetto equilibrio tra idratazione, temperatura di chiusura (23–24°C) ed elasticità della maglia glutinica, prima del surriscaldamento.',
     bakerTip: 'Misura la temperatura dell’impasto a fine lavorazione con un termometro a sonda: se superi i 26°C i lieviti accelerano prematuramente e il glutine comincia a degradare.',
-    relatedToolSlug: 'temperatura-acqua-impasto',
+    relatedToolSlug: 'calcolo-temperatura-acqua-impasto-pizza',
   },
   {
     slug: 'regola-del-55',
@@ -166,7 +166,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Tecnica di Impasto',
     definition: 'Formula empirica professionale per determinare la temperatura dell’acqua da versare nell’impastatrice: Temperatura Acqua = 55 − (Temp. Farina + Temp. Ambiente + Attrito Macchina).',
     bakerTip: 'In estate, per non superare i 55 complessivi, può rendersi necessario usare acqua di frigorifero (4°C) o sostituire parte dell’acqua con ghiaccio tritato.',
-    relatedToolSlug: 'temperatura-acqua-impasto',
+    relatedToolSlug: 'calcolo-temperatura-acqua-impasto-pizza',
   },
   {
     slug: 'staglio',
@@ -182,7 +182,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'La resistenza che l’impasto oppone alla deformazione meccanica, determinata dalla percentuale di glutenina. Una tenacità troppo alta rende la stesura difficoltosa con continuo effetto elastico.',
     bakerTip: 'Se la pasta è troppo tenace, lasciala riposare coperta a temperatura ambiente per altri 30–45 minuti prima di procedere alla stesura.',
-    relatedToolSlug: 'taglio-farine-forza-w',
+    relatedToolSlug: 'calcolo-miscela-farine-pizza',
   },
   {
     slug: 'w-forza-della-farina',
@@ -190,6 +190,6 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'Chimica & Farina',
     definition: 'Il parametro alveografico più impiegato in Italia per classificare l’energia del grano. Rappresenta la capacità della farina di trattenere gas ed assorbire liquidi nel corso del tempo.',
     bakerTip: 'Per una maturazione di 24h a 4°C scegli un W tra 280 e 320; per 48h opta per un W tra 330 e 360.',
-    relatedToolSlug: 'taglio-farine-forza-w',
+    relatedToolSlug: 'calcolo-miscela-farine-pizza',
   },
 ];

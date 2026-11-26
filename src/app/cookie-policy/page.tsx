@@ -10,7 +10,7 @@ export default function CookiePolicyPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Informativa sui cookie</h2>
+          <h1>Informativa sui cookie</h1>
           <p className="section-desc">
             Informazioni tecniche sulla gestione della memoria locale e conformità al Garante Privacy.
           </p>
@@ -25,28 +25,32 @@ export default function CookiePolicyPage() {
             La memoria locale (<em>Web Storage / LocalStorage</em>) è una tecnologia moderna che consente al sito di salvare coppie chiave-valore nel browser dell’utente senza scambiarle continuamente con il server web ad ogni singola richiesta HTTP.
           </p>
 
-          <h3>2. Nessun cookie di profilazione né tracciamento pubblicitario</h3>
+          <h3>2. Gestione del consenso e Google Consent Mode v2</h3>
           <p>
-            Il sito web <strong className="notranslate" translate="no">Impastario</strong> adotta una politica rigorosa di trasparenza tecnica:
+            Il sito web <strong className="notranslate" translate="no">Impastario</strong> rispetta le Linee Guida del Garante Privacy e la normativa GDPR:
           </p>
           <ul>
-            <li><strong>Zero cookie di profilazione</strong>: non tracciamo le tue abitudini di navigazione né creiamo profili pubblicitari.</li>
-            <li><strong>Zero cookie di terze parti</strong>: non sono installati pixel di tracciamento di social network, reti pubblicitarie o broker di dati.</li>
-            <li><strong>Zero banner invasivi obbligatori</strong>: in conformità alle Linee Guida del Garante Privacy del 10 giugno 2021, i siti che impiegano esclusivamente tecnologie tecniche essenziali sono esentati dall’obbligo di mostrare banner di blocco preventivo del consenso.</li>
+            <li><strong>Zero cookie pubblicitari o di profilazione</strong>: non vendiamo né profiliamo i tuoi dati di calcolo.</li>
+            <li><strong>Consenso preventivo per statistiche</strong>: Google Tag Manager è configurato con <em>Consent Mode v2</em> bloccato di default; i cookie statistici vengono attivati solo se selezioni &ldquo;Accetta statistiche&rdquo;.</li>
+            <li><strong>Calcoli 100% locali</strong>: tutti gli ingredienti e le formule vengono elaborati nel tuo browser senza invio a database esterni.</li>
           </ul>
 
           <h3>3. Uso tecnico del LocalStorage su <span className="notranslate" translate="no">Impastario</span></h3>
           <p>
-            L’unica tecnologia di memorizzazione persistente utilizzata da <span className="notranslate" translate="no">Impastario</span> è il <em>LocalStorage</em> tecnico integrato nel tuo browser, impiegato per le seguenti finalità:
+            La memorizzazione delle tue ricette e preferenze utilizza esclusivamente il <em>LocalStorage</em> del tuo browser:
           </p>
           <div className="ledger-box" style={{marginBlock: 'var(--space-md)'}}>
             <div className="ledger-row">
-              <span className="ledger-row-title"><strong>impastario_recipes</strong></span>
-              <span className="ledger-row-val">Memorizza l’elenco delle ricette che scegli deliberatamente di salvare</span>
+              <span className="ledger-row-title"><strong>pizza_tools_saved_recipes</strong></span>
+              <span className="ledger-row-val">Memorizza l’elenco delle ricette salvate manualmente</span>
             </div>
             <div className="ledger-row">
-              <span className="ledger-row-title"><strong>impastario_favs</strong></span>
-              <span className="ledger-row-val">Memorizza i calcolatori che contrassegni come preferiti</span>
+              <span className="ledger-row-title"><strong>pizza_tools_recent_tools</strong></span>
+              <span className="ledger-row-val">Memorizza gli ultimi calcolatori utilizzati sul dispositivo</span>
+            </div>
+            <div className="ledger-row">
+              <span className="ledger-row-title"><strong>impastario_consent_v1</strong></span>
+              <span className="ledger-row-val">Memorizza la tua scelta sul banner delle statistiche</span>
             </div>
           </div>
           <p>

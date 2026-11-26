@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Impastario · Registro dell’Impasto per la Pizza',
     short_name: 'Impastario',
-    description: 'Calcolatori tecnici gratuiti e guide di panificazione per pizza napoletana, teglia, tonda e grandi lievitati. Baker’s Math tools.',
+    description: 'Calcolatori tecnici gratuiti e guide di panificazione per pizza napoletana, teglia, tonda e lievito madre secondo la percentuale del panettiere.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f8f4ec',

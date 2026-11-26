@@ -1,6 +1,7 @@
 'use client';
 
 import {useState, useMemo} from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {Flame, Scale, Minus, Plus} from 'lucide-react';
 
@@ -122,18 +123,34 @@ export function HeroWorkbench() {
 
       {/* Preset Style Selectors */}
       <div className="workbench-styles-strip" role="tablist" aria-label="Stili di pizza preimpostati">
-        {presets.map((p) => {
+        {presets.map((p, idx) => {
           const isSelected = p.id === selectedId;
           const styleFlavor =
             p.id === 'teglia' ? 'tab-secondary' : p.id === 'romana' ? 'tab-tertiary' : 'tab-accent';
           return (
             <button
               key={p.id}
+              id={`workbench-tab-${p.id}`}
               type="button"
               className={`workbench-style-tab ${styleFlavor} ${isSelected ? 'is-active' : ''}`}
               onClick={() => setSelectedId(p.id)}
+              onKeyDown={(e) => {
+                let nextIdx: number | null = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % presets.length;
+                else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + presets.length) % presets.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = presets.length - 1;
+                if (nextIdx !== null) {
+                  e.preventDefault();
+                  const next = presets[nextIdx];
+                  setSelectedId(next.id);
+                  document.getElementById(`workbench-tab-${next.id}`)?.focus();
+                }
+              }}
               role="tab"
+              tabIndex={isSelected ? 0 : -1}
               aria-selected={isSelected}
+              aria-controls="workbench-dough-panel"
             >
               {p.name}
             </button>
@@ -142,7 +159,12 @@ export function HeroWorkbench() {
       </div>
 
       {/* Live Calculated Ingredient Rows */}
-      <div className="workbench-rows-wrap">
+      <div
+        id="workbench-dough-panel"
+        className="workbench-rows-wrap"
+        role="tabpanel"
+        aria-labelledby={`workbench-tab-${current.id}`}
+      >
         <div className="ledger-row">
           <span className="ledger-row-title">
             Farina ({current.wStrength})
@@ -187,24 +209,24 @@ export function HeroWorkbench() {
         </div>
       </div>
 
-      {/* Documentary photography slot with explicit attribution */}
+      {/* Local high-speed editorial dough photography for optimal LCP */}
       <div>
         <div
           className="ledger-slot-photo workbench-slot-photo"
           data-slot="kneading"
           data-alt="Mani che impastano su banco infarinato"
         >
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/1280px-Baker_woman%27s_hands_kneading_bread_dough.jpg"
-            srcSet="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/960px-Baker_woman%27s_hands_kneading_bread_dough.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/1280px-Baker_woman%27s_hands_kneading_bread_dough.jpg 1280w"
-            sizes="(max-width: 60rem) 100vw, 520px"
+          <Image
+            src="/images/kneading-dough.jpg"
             width={1280}
             height={853}
-            alt="Mani che impastano su banco infarinato"
+            priority
+            sizes="(max-width: 60rem) 100vw, 520px"
+            alt="Mani di panificatore che impastano l’impasto per pizza su banco infarinato"
           />
         </div>
         <div className="photo-caption">
-          Fotografia documentaria: <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg" rel="noopener noreferrer" target="_blank">Shixart1985</a> (CC BY 2.0, Wikimedia Commons)
+          Laboratorio Impastario · Impastamento manuale e incordatura su banco di lavoro
         </div>
       </div>
     </div>

@@ -4,15 +4,16 @@ import type {Metadata} from 'next';
 import {Clock, Calendar, BookOpen} from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Blog di panificazione · Articoli e Guide Pizza | Baking Blog',
-  description: 'Articoli tecnici, chimica della fermentazione, matrici di maturazione a freddo e gestione delle alte idratazioni per pizzaioli.',
-  keywords: 'blog pizza, pizza baking blog, idratazione pizza, maturazione a freddo, fermentazione impasto, biga vs poolish, pizza science',
+  title: 'Blog di Panificazione: Guide Tecniche e Scienza della Pizza',
+  description: 'Articoli tecnici su chimica della fermentazione, maturazione a 4°C, biga contro poolish, alte idratazioni e gestione del forno per pizza.',
   alternates: {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Blog di panificazione · Impastario',
-    description: 'Articoli tecnici e manuali di panificazione per la pizza.',
+    title: 'Blog di Panificazione e Tecnica Pizza · Impastario',
+    description: 'Articoli tecnici e manuali di panificazione scientifica per la pizza.',
+    url: 'https://impastario.bond/blog',
+    images: [{url: '/og-image.png', width: 1200, height: 630, alt: 'Blog di Panificazione Impastario'}],
   },
 };
 
@@ -23,7 +24,7 @@ export default function BlogIndexPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Articoli tecnici e panificazione</h2>
+          <h1>Articoli tecnici e panificazione</h1>
           <p className="section-desc">
             Manuali operativi, chimica degli enzimi, curve di maturazione e confronto tra farine e preimpasti.
           </p>

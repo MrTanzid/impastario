@@ -37,7 +37,7 @@ export default function ChiSiamoPage() {
       <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Chi siamo e metodologia</h2>
+          <h1>Chi siamo e metodologia</h1>
           <p className="section-desc">
             Origine, rigore scientifico e trasparenza editoriale del registro <span className="notranslate" translate="no">Impastario</span>.
           </p>
@@ -83,14 +83,14 @@ export default function ChiSiamoPage() {
             <li>Linee guida dell’Istituto Nazionale di Ricerca per gli Alimenti e la Nutrizione per i valori di resa in cottura e assorbimento.</li>
           </ul>
 
-          <h3>4. Trasparenza, privacy e assenza di tracciamento</h3>
+          <h3>4. Trasparenza, privacy e calcolo lato client</h3>
           <p>
             Crediamo fermamente che uno strumento tecnico debba rispettare chi lo utilizza. Per questo motivo:
           </p>
           <ul>
-            <li>I calcoli sono eseguiti in locale sul tuo browser.</li>
-            <li>Nessun dato viene venduto o condiviso con terze parti.</li>
-            <li>Tutte le fotografie documentarie storiche presenti sul sito sono autentiche e provviste di attribuzione trasparente alle licenze Wikimedia Commons.</li>
+            <li>I calcoli e le ricette salvate restano in locale sul tuo browser, senza bisogno di account.</li>
+            <li>Nessun dato inserito nei calcolatori viene venduto o condiviso con terze parti.</li>
+            <li>Eventuali statistiche aggregate di visita rispettano il consenso preventivo (Google Consent Mode v2).</li>
           </ul>
 
           <h3>5. Dialogo e miglioramento continuo</h3>

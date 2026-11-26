@@ -47,7 +47,7 @@ const troubleCases: TroubleCase[] = [
     symptom: 'La pizza in teglia o al piatto appare dorata sopra, ma sotto la pasta resta umida, molliccia e gommosa.',
     diagnosis: 'La teglia non conduce calore a sufficienza (mancata bruciatura del ferro blu) oppure hai infornato con mozzarella ricca di siero acquoso fin dal primo minuto di cottura.',
     solution: 'Inforna la teglia direttamente sul fondo del forno per i primi 8 / 10 minuti a 280°C con solo pomodoro. Aggiungi la mozzarella ben asciugata solo negli ultimi 3 minuti passando la teglia sul ripiano alto.',
-    targetTool: '/calcolo-pizza-in-teglia',
+    targetTool: '/calcolo-impasto-pizza-in-teglia',
     toolLabel: 'Calcola impasto per teglia',
   },
   {
@@ -81,19 +81,33 @@ export function DoughTroubleshooter() {
 
       <div className="troubleshooter-workbench">
         {/* Left Side: Interactive selector tabs */}
-        <div className="troubleshooter-selector-stack" role="tablist" aria-label="Seleziona problema impasto">
-          {troubleCases.map((item) => {
+        <div className="troubleshooter-selector-stack" role="tablist" aria-label="Seleziona problema impasto" aria-orientation="vertical">
+          {troubleCases.map((item, idx) => {
             const isSelected = item.id === activeId;
             return (
               <button
                 type="button"
                 key={item.id}
                 role="tab"
+                tabIndex={isSelected ? 0 : -1}
                 aria-selected={isSelected}
                 aria-controls={`trouble-panel-${item.id}`}
                 id={`trouble-tab-${item.id}`}
                 className={`troubleshooter-tab-btn ${isSelected ? 'is-active' : ''}`}
                 onClick={() => setActiveId(item.id)}
+                onKeyDown={(e) => {
+                  let nextIdx: number | null = null;
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % troubleCases.length;
+                  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + troubleCases.length) % troubleCases.length;
+                  else if (e.key === 'Home') nextIdx = 0;
+                  else if (e.key === 'End') nextIdx = troubleCases.length - 1;
+                  if (nextIdx !== null) {
+                    e.preventDefault();
+                    const next = troubleCases[nextIdx];
+                    setActiveId(next.id);
+                    document.getElementById(`trouble-tab-${next.id}`)?.focus();
+                  }
+                }}
               >
                 <div className="troubleshooter-tab-badge-row">
                   <span className={`tool-category-tag ${item.badgeClass}`}>{item.badge}</span>

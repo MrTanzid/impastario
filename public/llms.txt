@@ -13,7 +13,7 @@
 2. Lievito Madre & Li.Co.Li (/calcolatore-lievito-madre-licoli-pizza): Calcolatore per prefermenti naturali con scorporo automatico di farina e acqua dal prefermento liquido (100%) o solido (50%) per mantenere costante l'idratazione finale.
 3. Calcolo Idratazione Impasto (/calcolo-idratazione-impasto-pizza): Calcola percentuale d'acqua sulla farina (base 100%), pesi esatti di sale e lievito fresco o secco, e peso complessivo della massa.
 4. Calcolo Peso Panetto Pizza (/calcolo-peso-panetto-pizza): Calcola il peso consigliato del panetto in base a diametro desiderato (cm), stile (Napoletana, Romana, Tonda) e spessore.
-5. Impasto per Pizza in Teglia (/calcolo-impasto-pizza-in-teglia): Calcola la massa necessaria moltiplicando le dimensioni della teglia (lunghezza × larghezza in cm) per il coefficiente di densità scelto (es. 550 g/dm²).
+5. Impasto per Pizza in Teglia (/calcolo-impasto-pizza-in-teglia): Calcola la massa necessaria moltiplicando le dimensioni della teglia (lunghezza × larghezza in cm) per il coefficiente di densità scelto (es. 0,55 g/cm² o 0,60 g/cm²).
 6. Calcolo Biga per Pizza (/calcolo-biga-pizza): Preimpasto solido al 44-50% di idratazione con 1% di lievito fresco; calcola rinfresco finale e chiusura dell'impasto.
 7. Calcolo Poolish per Pizza (/calcolo-poolish-pizza): Preimpasto liquido al 100% di idratazione con percentuale lievito fra 0.1% e 1%; calcola quota farina/acqua residua.
 8. Calcolo Lievito e Fermentazione (/calcolo-lievito-pizza): Stima la dose di lievito in funzione della temperatura ambiente, delle ore di maturazione in frigo (4°C) e fuori frigo.
@@ -41,7 +41,7 @@ Laboratorio interattivo per identificare e correggere difetti di panificazione:
 4. Pinsa Romana Moderna: Idratazione 75-80%, cottura a 300°C in 5 minuti, fermentazione 48-72h con prefermento biga, panetto da 300-350 g. Miscela di frumento, soia e riso con crosta vitrea e vuoto interno.
 
 ## Glossario Tecnico dell'Arte Bianca (/glossario)
-Enciclopedia scientifica e dizionario per pizzaioli con oltre 40 lemmi tecnici su reologia, chimica delle farine, parametri alveografici di Chopin (W, P/L), cinetica enzimatica (amilasi e proteasi), tipi di prefermenti e conducibilità termica dei piani di cottura (Biscotto di Casapulla).
+Enciclopedia scientifica e dizionario per pizzaioli con 23 lemmi tecnici su reologia, chimica delle farine, parametri alveografici di Chopin (W, P/L), cinetica enzimatica (amilasi e proteasi), tipi di prefermenti e conducibilità termica dei piani di cottura (Biscotto di Casapulla).
 
 ## Guide e Manuali di Approfondimento
 1. Come gestire impasti ad alta idratazione oltre il 75% (/blog/guida-idratazioni-alte-oltre-75): Incordatura a spirale, laminazione sul banco, pieghe di rinforzo e selezione di farine con W>320 e P/L equilibrato.
@@ -50,6 +50,13 @@ Enciclopedia scientifica e dizionario per pizzaioli con oltre 40 lemmi tecnici s
 4. La Regola del 55 e la temperatura dell'acqua negli impasti pizza (/blog/temperatura-acqua-regola-del-55): Formula dei tre fattori per chiudere la massa a 23-24°C considerando temperatura ambiente, farina, attrito della spirale e gestione estiva con ghiaccio.
 5. Pizza in teglia alla romana: calcolo teglie, densità e cottura (/blog/guida-pizza-in-teglia-alla-romana): Coefficienti di densità 0.55 e 0.60 per teglie 30x40 e 40x60 cm, idratazione all'80% e bruciatura delle teglie in ferro blu.
 6. Guida alle temperature del forno per pizza (/blog/guida-forno-pizza-temperature-e-piani): Curva termica per napoletana (450-480°C), teglia (250-280°C) e tonda (320-350°C). Biscotto di Sorrento contro mattone refrattario comune e piastre d'acciaio.
+7. Impasto pizza per forno domestico a 250°C (/blog/impasto-pizza-forno-domestico-250-gradi): Adattamento di idratazione (65-68%), olio EVO (2%), malto diastasico e piastra d'acciaio per forni da cucina.
+8. Quanto lievito usare per la pizza a 24 ore (/blog/quanto-lievito-usare-impasto-pizza-24-ore): Curva Q10, differenze tra 24h ambiente e 24h con frigo a 4°C, conversione fresco/secco/Li.Co.Li.
+9. Farina 0 o 00 per la pizza (/blog/farina-0-o-00-per-pizza-differenze-forza-w): Differenze di abburattamento, forza W, proteine in etichetta e abbinamento per stile.
+10. Autolisi nella pizza (/blog/autolisi-pizza-cos-e-tempi-e-come-farla): Tempi per forza W, quota acqua (55%) e quando evitarla.
+11. Come stendere la pizza senza bucarla (/blog/come-stendere-pizza-senza-bucarla-e-senza-farla-ritirare): Diagnosi effetto molla, temperatura del panetto e uso della semola rimacinata.
+12. Impasto diretto o indiretto (/blog/impasto-diretto-o-indiretto-pizza-quando-sceglierli): Confronto operativo tra diretto 24h, poolish e biga per canotto.
+13. Lievito madre e Li.Co.Li con scorporo (/blog/lievito-madre-o-licoli-nella-pizza-dosi-e-scorporo): Formule di sottrazione farina e acqua per mantenere costante l'idratazione finale.
 
 ## Metodologia Matematica e Formule Chiave
 - Percentuale del Panettiere: La farina rappresenta sempre il 100%. Ogni altro ingrediente (acqua, sale, grassi, lievito) è espresso in percentuale sul peso della farina:
@@ -61,19 +68,9 @@ Enciclopedia scientifica e dizionario per pizzaioli con oltre 40 lemmi tecnici s
   `Temp_Acqua = (3 × Temp_Target_Impasto) - Temp_Ambiente - Temp_Farina - Attrito_Macchina`
 
 ## Standard di Accessibilità e Privacy
-- Nessun tracciamento pubblicitario invasivo o profilazione di terze parti.
+- Nessuna profilazione pubblicitaria né vendita di dati; Google Consent Mode v2 bloccato di default.
 - Calcoli interamente elaborati nel runtime JavaScript del browser dell'utente.
 - Conformità WCAG 2.2 AA per contrasto visivo, navigazione da tastiera e supporto screen reader.
 
-## English Overview & International Search Reference
-Impastario (https://impastario.bond) is a suite of 17 professional, open-access pizza dough calculators engineered with Baker’s Math (where flour represents 100%).
-- Pizza Dough Hydration Calculator: Water percentage, salt, and fresh/dry yeast calculation.
-- Reverse Baking & Fermentation Schedule Planner: Exact timetables to serve pizza at dinner time, calculating dough start, bulk fermentation, cold retardation at 4°C (39°F), balling (staglio), and oven preheating.
-- Sourdough / Li.Co.Li Pizza Calculator: Automatic subtraction of flour and water from 100% hydration liquid sourdough (licoli) or 50% solid sourdough starter to preserve target hydration.
-- Biga & Poolish Preferment Calculators: Precise preferment proportions, hydration, and final refreshment dosage.
-- Flour Strength (W) & Protein Blender: Weighted average calculations for blending Italian Tipo 00 flours with Manitoba.
-- Pan Pizza (Pizza in Teglia alla Romana) Dough Calculator: Surface area × dough density coefficient (0.55 - 0.60 g/cm²).
-- Pizza Dough Ball Weight Calculator: Geometrical scaling by diameter (cm/inches) and crust thickness.
-- Desired Water Temperature Calculator: The 55 rule formula accounting for flour temperature, room temperature, and mixer friction.
-- Pizza Party & Guest Calculator: Portions and total dough weight estimation for gatherings and events.
-Language: Italian native interface with comprehensive English keyword indexing and global Baker’s Math standards. Accessible without registration, cookies, or backend server requests.
+## Riepilogo Tecnico
+Impastario (https://impastario.bond) è una suite italiana gratuita di 17 calcolatori per impasti pizza basati sulla percentuale del panettiere (Baker’s Math, farina = 100%), accessibile senza registrazione né database remoti.

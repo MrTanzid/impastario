@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Informativa sulla privacy</h2>
+          <h1>Informativa sulla privacy</h1>
           <p className="section-desc">
             Trasparenza e protezione dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).
           </p>
@@ -50,10 +50,10 @@ export default function PrivacyPolicyPage() {
             I sistemi informatici e le procedure software preposte al funzionamento di questo sito acquisiscono, nel corso del loro normale esercizio, alcuni dati di trasmissione la cui trasmissione è implicita nell’uso dei protocolli di comunicazione di Internet (es. indirizzi IP anonimizzati, tipo di browser, timestamp della richiesta, URL richiesta). Questi dati vengono utilizzati al solo fine di ricavare informazioni statistiche anonime sull’uso del sito e per controllarne il corretto funzionamento e la sicurezza dell’infrastruttura.
           </p>
 
-          <h3>5. Cookie e tracciamento</h3>
+          <h3>5. Cookie, consenso e misurazione statistica</h3>
           <p>
-            <span className="notranslate" translate="no">Impastario</span> <strong>non impiega cookie di profilazione</strong>, cookie pubblicitari né strumenti di tracciamento invasivo di terze parti. Per maggiori dettagli sull’assenza di cookie traccianti e sulla memoria locale, consulta la nostra{' '}
-            <Link href="/cookie-policy">Informativa estesa sui Cookie</Link>.
+            <span className="notranslate" translate="no">Impastario</span> integra Google Tag Manager con <strong>Google Consent Mode v2</strong> impostato di default su stato negato (<code>analytics_storage: denied</code>, <code>ad_storage: denied</code>). Eventuali rilevazioni statistiche aggregate vengono attivate solo previo consenso esplicito tramite il banner dedicato. Per i dettagli sulle chiavi tecniche in LocalStorage e sulla revoca del consenso, consulta la nostra{' '}
+            <Link href="/cookie-policy">Informativa sui Cookie</Link>.
           </p>
 
           <h3>6. Base giuridica del trattamento</h3>

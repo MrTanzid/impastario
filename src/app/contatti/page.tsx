@@ -11,7 +11,7 @@ export default function ContattiPage() {
     <main className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Contatti e assistenza</h2>
+          <h1>Contatti e assistenza</h1>
           <p className="section-desc">
             Canali ufficiali per comunicare con la redazione tecnica di <span className="notranslate" translate="no">Impastario</span>.
           </p>

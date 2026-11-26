@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Ricette benchmark per pizza · Impastario',
     description: 'Formule di riferimento per impasti professionali e domestici.',
     url: 'https://impastario.bond/ricette',
-    images: ['/og-image.svg'],
+    images: [{url: '/og-image.png', width: 1200, height: 630, alt: 'Ricette benchmark per pizza · Impastario'}],
   },
 };
 
@@ -65,7 +65,7 @@ export default function RecipesPage() {
     <div className="container page-section">
       <div className="section-masthead">
         <div>
-          <h2>Ricettario dell’impasto</h2>
+          <h1>Ricettario dell’impasto</h1>
           <p className="section-desc">
             Formule canoniche per gli stili cardine della panificazione italiana e registro delle tue preparazioni salvate.
           </p>
@@ -109,7 +109,7 @@ export default function RecipesPage() {
         </div>
       </div>
 
-      <Favorites />
+      <Favorites headingLevel="h2" />
     </div>
   );
 }

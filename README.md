@@ -1,8 +1,8 @@
-# PizzaTools Italia
+# Impastario
 
-Applicazione Next.js con App Router per calcolatori di pizza in italiano. Le formule girano nel browser; non sono presenti account o database. Le ricette sono memorizzate localmente nel browser.
+Applicazione Next.js (App Router) in italiano con **17 calcolatori per impasti pizza**, glossario tecnico (23 lemmi), guide pratiche e **13 articoli tecnici di panificazione**. Tutti i calcoli e le ricette salvate operano localmente nel browser senza account o database remoti.
 
-## Avvio
+## Requisiti e Avvio Locale
 
 Richiede Node.js 20 o superiore.
 
@@ -11,27 +11,31 @@ npm install
 npm run dev
 ```
 
-Apri `http://localhost:3000`. Per la build di produzione usa `npm run build`, poi `npm start`.
+Apri `http://localhost:3000`.
 
-## Variabili d’ambiente
+## Verifiche Pre-Deploy
 
-- `NEXT_PUBLIC_SITE_URL`: URL canonico del sito, ad esempio `https://www.example.it`. Impostalo prima del deploy per sitemap e metadata corretti.
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
-## Deploy su Vercel
+* `npm run typecheck` — Controllo TypeScript (`tsc --noEmit`)
+* `npm test` — Suite Vitest sulle formule in `src/lib/calculate.ts` e sui 17 calcolatori
+* `npm run build` — Build statica/SSG di produzione (`next build`)
 
-Importa il repository in Vercel, imposta `NEXT_PUBLIC_SITE_URL` sul dominio definitivo e distribuisci il progetto. La build usa `next build`. Aggiungi Search Console dopo aver verificato il dominio.
+## Variabili d’Ambiente
 
-## Funzioni
+* `NEXT_PUBLIC_SITE_URL` — URL canonico di produzione (default `https://impastario.bond`). Usato per metadata, canonical, `robots.txt`, `sitemap.xml` e `llms.txt`.
 
-- Quindici calcolatori a URL dedicato, directory con ricerca e filtri, pagine guida, preferiti e ricette locali.
-- Metadata, canonical, Open Graph, sitemap e robots.
-- Nessun account o servizio remoto richiesto per i calcoli.
-- I risultati relativi a lievitazione, forno e pesi sono stime configurabili; controlla le ipotesi nelle pagine dei calcolatori.
+## Deploy
 
-## Prima della pubblicazione
+1. Importa il repository su **Vercel** (o avvia con `npm run build && npm start` su Node.js 20+).
+2. Imposta `NEXT_PUBLIC_SITE_URL=https://impastario.bond` (o il dominio definitivo).
+3. Dopo il deploy, verifica il dominio in **Google Search Console** e **Bing Webmaster Tools** inviando `/sitemap.xml`.
 
-Completa i dati del titolare nelle pagine legali e di contatto, verifica le formule con un professionista, configura il dominio definitivo e aggiungi analytics, gestione del consenso o AdSense solo dopo la relativa revisione privacy. Questa versione non carica annunci né analytics.
+## Privacy e Consenso
 
-## Verifiche
-
-`npm test` esegue i controlli Vitest sulle formule principali e sulla disponibilità dei 15 motori. `npm run build` verifica la compilazione Next.js.
+* I calcoli degli impasti e le ricette salvate (`localStorage`) non lasciano il dispositivo dell’utente.
+* Google Tag Manager (`GTM-5P9PXBRT`) è configurato con **Google Consent Mode v2** impostato su `denied` di default fino a scelta esplicita nel banner consenso.

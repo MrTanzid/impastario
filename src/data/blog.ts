@@ -1,19 +1,19 @@
-export interface BlogArticle {
-  slug: string;
-  title: string;
-  subtitle: string;
-  date: string;
-  readTime: string;
-  category: string;
-  tableOfContents: {id: string; title: string}[];
-  sections: {
-    id: string;
-    heading: string;
-    paragraphs: string[];
-    callout?: string;
-  }[];
-  hasTable?: boolean;
-}
+import {
+  extraBlogArticles,
+  type BlogArticle,
+  type BlogComparisonTable,
+  type BlogFaq,
+  type BlogRelatedTool,
+  type BlogSource,
+} from './blog-extra';
+
+export type {
+  BlogArticle,
+  BlogComparisonTable,
+  BlogFaq,
+  BlogRelatedTool,
+  BlogSource,
+};
 
 export interface TableRow {
   farina: string;
@@ -67,12 +67,16 @@ export const flourTableData: TableRow[] = [
   },
 ];
 
-export const blogArticles: BlogArticle[] = [
+export const baseBlogArticles: BlogArticle[] = [
   {
     slug: 'guida-idratazioni-alte-oltre-75',
     title: 'Come gestire impasti ad alta idratazione oltre il 75%',
+    seoTitle: 'Impasti ad Alta Idratazione oltre il 75%: Farine e Pieghe',
+    seoDescription: 'Come lavorare impasti pizza al 75–85% di idratazione senza farli collassare: scelta della farina W, inserimento acqua a filo e pieghe sul banco.',
     subtitle: 'Tecnica di incordatura a spirale, laminazione sul banco e pieghe di rinforzo a tre intervalli.',
+    quickAnswer: 'Per gestire un impasto oltre il 75% di idratazione senza ottenere una pasta appiccicosa servono una farina di forza W 320–360 (13–14,5% di proteine), l’inserimento dell’acqua in due fasi (60–65% iniziale fino a incordatura, poi il resto a filo) e tre serie di pieghe sul banco ogni 20–30 minuti mantenendo la chiusura sotto i 24°C.',
     date: '18 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '6 min',
     category: 'Tecnica di impasto',
     tableOfContents: [
@@ -125,13 +129,31 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    relatedTools: [
+      {slug: 'calcolo-idratazione-impasto-pizza', label: 'Calcolo idratazione pizza', reason: 'Dosa acqua, sale e lievito al 75–85% su misura.'},
+      {slug: 'calcolo-miscela-farine-pizza', label: 'Miscela farine W', reason: 'Taglia una farina media con Manitoba per reggere l’acqua.'},
+    ],
+    faqs: [
+      {
+        q: 'Quale farina serve per fare un impasto all’80% di idratazione?',
+        a: 'Serve una farina Tipo 0 o Manitoba con forza W compresa tra 320 e 360 e un contenuto proteico del 13–14,5%, capace di assorbire i liquidi durante 24–48 ore a 4°C.',
+      },
+      {
+        q: 'Perché l’impasto al 75% resta appiccicoso anche dopo 15 minuti?',
+        a: 'Spesso è stata versata tutta l’acqua all’inizio prima di formare la maglia glutinica, oppure la temperatura della massa ha superato i 26°C facendo cedere il reticolo proteico.',
+      },
+    ],
     hasTable: true,
   },
   {
     slug: 'maturazione-in-frigorifero-4-gradi',
     title: 'La maturazione a 4°C: differenze enzimatiche e tempi',
+    seoTitle: 'Maturazione Impasto Pizza in Frigo a 4°C: Tempi ed Enzimi',
+    seoDescription: 'Perché la maturazione in frigorifero a 4°C rende la pizza più digeribile: ruolo di amilasi e proteasi, puntata in blocco e reazione di Maillard.',
     subtitle: 'Perché la fermentazione e la maturazione viaggiano a velocità differenti al freddo.',
+    quickAnswer: 'A 4°C in frigorifero i lieviti entrano quasi in quiescenza rallentando la produzione di gas, mentre gli enzimi della farina (amilasi e proteasi) continuano a scindere amidi e proteine del glutine in zuccheri semplici e amminoacidi. Il risultato dopo 24–48 ore è una pizza più leggera, estensibile e ben colorata in cottura.',
     date: '12 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '5 min',
     category: 'Fermentazione',
     tableOfContents: [
@@ -175,12 +197,30 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    relatedTools: [
+      {slug: 'calcolo-orari-impasto-lievitazione-pizza', label: 'Pianificatore orari impasto', reason: 'Programma le ore in frigo e l’uscita per lo staglio.'},
+      {slug: 'calcolo-lievito-pizza', label: 'Calcolatore lievito 24/48h', reason: 'Calibra il lievito su temperatura frigo e ambiente.'},
+    ],
+    faqs: [
+      {
+        q: 'Meglio far maturare in frigo tutta la massa o i singoli panetti?',
+        a: 'La puntata in blocco (massa intera) garantisce una maturazione più uniforme e protegge dall’essiccazione; lo staglio a freddo 5–6 ore prima della cena permette poi una spinta regolare.',
+      },
+      {
+        q: 'Quante ore può stare l’impasto in frigo a 4°C?',
+        a: 'Con una farina W 260–290 l’ideale è 18–24 ore; con una W 320–360 si arriva senza problemi a 48–72 ore.',
+      },
+    ],
   },
   {
     slug: 'biga-vs-poolish-guida-completa',
     title: 'Biga contro Poolish: guida comparativa ed effetti sul cornicione',
+    seoTitle: 'Biga vs Poolish Pizza: Differenze, Dosi e Quando Sceglierli',
+    seoDescription: 'Confronto tecnico tra biga (45% acqua) e poolish (100% acqua): acidità acetica contro lattica, forza W richiesta ed effetti su cornicione e stesura.',
     subtitle: 'Preimpasto solido o liquido: aromi, acidità, elasticità e tenuta alla cottura a legna o elettrico.',
+    quickAnswer: 'La biga è un preimpasto solido al 44–45% di acqua con l’1% di lievito fresco che genera acidità acetica: crea una maglia tenace perfetta per cornicioni a canotto croccanti. Il poolish è liquido al 100% (1:1 farina e acqua) con lo 0,1–0,5% di lievito: sviluppa acidità lattica che dona estensibilità immediata e mollica scioglievole.',
     date: '05 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '7 min',
     category: 'Preimpasti',
     tableOfContents: [
@@ -231,12 +271,41 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    comparisonTable: {
+      caption: 'Matrice comparativa tra Biga e Poolish nella panificazione pizza',
+      headers: ['Parametro', 'Biga Italiana', 'Poolish Liquido'],
+      rows: [
+        ['Idratazione prefermento', '44% – 45% (asciutto, sgranato)', '100% (pari farina e acqua)'],
+        ['Lievito fresco sul prefermento', '1% (10 g / kg farina biga)', '0,1% – 0,5% (in base alle ore)'],
+        ['Temperatura e ore', '16–18°C per 16–24 ore', '20–22°C per 6–16 ore'],
+        ['Acidità dominante', 'Acetica (maglia tenace)', 'Lattica (maglia estensibile)'],
+        ['Effetto in cottura', 'Spinta verticale, canotto arioso', 'Stesura rapida, morso fondente'],
+      ],
+    },
+    relatedTools: [
+      {slug: 'calcolo-biga-pizza', label: 'Calcolatore Biga Pizza', reason: 'Calcola biga 45%, rinfresco e acqua residua.'},
+      {slug: 'calcolo-poolish-pizza', label: 'Calcolatore Poolish Pizza', reason: 'Calcola poolish 1:1 e chiusura dell’impasto.'},
+    ],
+    faqs: [
+      {
+        q: 'Qual è più facile da impastare a mano tra biga e poolish?',
+        a: 'Il poolish: essendo liquido al 100%, si amalgama in un minuto con la restante farina senza richiedere un’impastatrice potente.',
+      },
+      {
+        q: 'Quando il poolish è pronto per fare l’impasto finale?',
+        a: 'Quando la superficie è coperta di bollicine e il centro inizia appena a formare una lieve concavità senza odore acido pungente.',
+      },
+    ],
   },
   {
     slug: 'temperatura-acqua-regola-del-55',
     title: 'La Regola del 55 e la temperatura dell’acqua negli impasti pizza',
+    seoTitle: 'Temperatura Acqua Impasto Pizza e Regola del 55',
+    seoDescription: 'Come calcolare la temperatura dell’acqua per chiudere l’impasto a 23–24°C con la formula dei tre fattori, attrito impastatrice e ghiaccio estivo.',
     subtitle: 'Come calcolare la temperatura dell’acqua per chiudere l’impasto a 23-24°C considerando farina e attrito meccanico.',
+    quickAnswer: 'Per chiudere l’impasto tra 23°C e 24°C usa la formula dei tre fattori: Temperatura Acqua = (3 × Temperatura Target) − Temp. Ambiente − Temp. Farina − Attrito Impastatrice (circa 2°C a mano, 8–10°C in spirale). Nei mesi caldi, se il risultato scende sotto i 4°C, sostituisci parte dell’acqua con ghiaccio tritato.',
     date: '20 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '6 min',
     category: 'Tecnica di impasto',
     tableOfContents: [
@@ -280,12 +349,25 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    relatedTools: [
+      {slug: 'calcolo-temperatura-acqua-impasto-pizza', label: 'Calcolatore temperatura acqua', reason: 'Inserisci farina, stanza e macchina per avere i °C esatti.'},
+    ],
+    faqs: [
+      {
+        q: 'Che temperatura deve avere l’impasto della pizza a fine lavorazione?',
+        a: 'Idealmente tra 23°C e 24°C. Sopra i 26–27°C i lieviti accelerano prematuramente e il glutine inizia a perdere elasticità.',
+      },
+    ],
   },
   {
     slug: 'guida-pizza-in-teglia-alla-romana',
     title: 'Pizza in teglia alla romana: calcolo teglie, densità dell’impasto e cottura',
+    seoTitle: 'Pizza in Teglia alla Romana: Dosi per 30×40 e Cottura',
+    seoDescription: 'Formula esatta per pizza in teglia romana (Area × 0,55 g/cm²), idratazione all’80% con farina W340, bruciatura teglie in ferro blu e doppia cottura.',
     subtitle: 'Formule matematiche per teglie 30x40 e 40x60 cm con idratazione all’80% e teglie in ferro blu.',
+    quickAnswer: 'Per calcolare l’impasto della pizza in teglia alla romana moltiplica la superficie della teglia in cm² per 0,55 g/cm² (spessore classico arioso) o 0,60 g/cm² (più alta e soffice): una teglia 30×40 cm richiede 660–720 g di impasto all’80% di idratazione, maturato 48 ore a 4°C e cotto a 250–280°C.',
     date: '19 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '7 min',
     category: 'Stili di pizza',
     tableOfContents: [
@@ -329,12 +411,34 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    comparisonTable: {
+      caption: 'Grammature standard per teglie rettangolari in ferro blu',
+      headers: ['Misura Teglia', 'Area (cm²)', 'Standard (0,55 g/cm²)', 'Alta e soffice (0,60 g/cm²)'],
+      rows: [
+        ['30 × 40 cm (forno di casa)', '1.200 cm²', '660 g impasto', '720 g impasto'],
+        ['35 × 45 cm', '1.575 cm²', '866 g impasto', '945 g impasto'],
+        ['40 × 60 cm (professionale)', '2.400 cm²', '1.320 g impasto', '1.440 g impasto'],
+      ],
+    },
+    relatedTools: [
+      {slug: 'calcolo-impasto-pizza-in-teglia', label: 'Calcolatore impasto in teglia', reason: 'Inserisci le misure della tua teglia in cm e ottieni farina e acqua.'},
+    ],
+    faqs: [
+      {
+        q: 'Perché cuocere la pizza in teglia prima sul fondo del forno?',
+        a: 'Il contatto diretto con il piano basso trasmette calore immediato attraverso il ferro blu, generando la spinta di vapore verticale che apre gli alveoli prima che la crosta sigilli.',
+      },
+    ],
   },
   {
     slug: 'guida-forno-pizza-temperature-e-piani',
     title: 'Guida alle temperature del forno per pizza: legna, elettrico e pietra refrattaria',
+    seoTitle: 'Temperature Forno Pizza: Legna, Elettrico, Biscotto e Acciaio',
+    seoDescription: 'Finestre termiche e tempi di cottura per pizza napoletana, tonda e teglia: biscotto di Casapulla contro cordierite e piastra d’acciaio per forno di casa.',
     subtitle: 'Curva termica, reazione di Maillard, conducibilità della pietra e gestione del calore tra cielo e platea.',
+    quickAnswer: 'La pizza napoletana cuoce a 430–485°C in 60–90 secondi su biscotto d’argilla; la tonda classica cuoce a 300–350°C in 3–5 minuti; la teglia alla romana a 250–280°C in 12–15 minuti. Nel forno di casa limitato a 250°C, una piastra in acciaio da 6–8 mm trasferisce il calore 18 volte più veloce della cordierite.',
     date: '17 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
     readTime: '6 min',
     category: 'Cottura e forni',
     tableOfContents: [
@@ -378,8 +482,134 @@ export const blogArticles: BlogArticle[] = [
         ],
       },
     ],
+    relatedTools: [
+      {slug: 'temperatura-forno-pizza', label: 'Calcolatore temperatura forno', reason: 'Trova temperatura e minuti per il tuo tipo di forno.'},
+    ],
+  },
+  {
+    slug: 'impasto-pizza-forno-domestico-250-gradi',
+    title: 'Impasto pizza per forno domestico a 250°C: idratazione, malto e cottura',
+    seoTitle: 'Impasto Pizza Forno Domestico 250°C: Dosi e Trucchi Cottura',
+    seoDescription: 'Come fare un impasto pizza perfetto nel forno di casa a 250°C: perché alzare l’idratazione al 66%, usare 2% olio EVO, piastra in acciaio e grill finale.',
+    subtitle: 'Come calibrare acqua, zuccheri e piano di cottura per ottenere un cornicione dorato e mai gommoso nel forno di casa.',
+    quickAnswer: 'Per evitare che la pizza nel forno di casa a 250°C diventi secca o gommosa nei 5–7 minuti di cottura, alza l’idratazione al 65–68%, aggiungi il 2% di olio extravergine (20 g/kg) e usa una piastra d’acciaio o pietra refrattaria preriscaldata 45 minuti sul ripiano più alto con grill finale.',
+    date: '24 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
+    readTime: '6 min',
+    category: 'Cottura e forni',
+    tableOfContents: [
+      {id: 'sfida-forno-casa', title: 'Perché l’impasto da pizzeria fallisce a 250°C'},
+      {id: 'idratazione-olio-malto', title: 'Idratazione, olio e malto diastasico nel forno elettrico'},
+      {id: 'piastra-acciaio-grill', title: 'Piastra in acciaio e tecnica del grill combinato'},
+      {id: 'tabella-dosi-casa', title: 'Dosi consigliate su 1 kg di farina'},
+    ],
+    sections: [
+      {
+        id: 'sfida-forno-casa',
+        heading: 'Perché l’impasto da pizzeria fallisce a 250°C',
+        paragraphs: [
+          'Un disciplinare napoletano pensato per 480°C (60–90 secondi di cottura) ha idratazione intorno al 60–62% e zero grassi. Inserito in un forno domestico a 250°C, impiega 6–8 minuti a cuocere e disperde troppa acqua, trasformando il cornicione in una crosta secca o gommosa.',
+          'Adattare la formula significa trattenere umidità in cottura e aiutare la caramellizzazione superficiale a temperature dimezzate.',
+        ],
+        callout: 'Nel forno di casa alza l’idratazione al 65–68% e aggiungi il 2% di olio extravergine d’oliva o l’1% di malto diastasico.',
+      },
+      {
+        id: 'idratazione-olio-malto',
+        heading: 'Idratazione, olio e malto diastasico nel forno elettrico',
+        paragraphs: [
+          'L’olio extravergine (20 g per kg di farina) lubrifica la maglia glutinica e rallenta la perdita d’umidità durante i minuti extra in camera. Un pizzico di malto diastasico (o 5–8 g di miele) reintegra gli zuccheri semplici per favorire la doratura anche senza fiamma viva.',
+          'Preferisci farine di forza media (W 250–280) con maturazioni di 18–24 ore a 4°C per evitare che tutti gli zuccheri vengano consumati dai lieviti.',
+        ],
+      },
+      {
+        id: 'piastra-acciaio-grill',
+        heading: 'Piastra in acciaio e tecnica del grill combinato',
+        paragraphs: [
+          'Posiziona una piastra in acciaio (6–8 mm) o pietra refrattaria sul ripiano più alto, a circa 8–10 cm dalla resistenza superiore, e preriscalda per almeno 45 minuti al massimo.',
+          'Inforna prima il disco con il solo pomodoro per 3 minuti, poi estrai rapidamente, aggiungi il fiordilatte ben scolato e attiva il grill massimo per gli ultimi 2 minuti.',
+        ],
+      },
+      {
+        id: 'tabella-dosi-casa',
+        heading: 'Dosi consigliate su 1 kg di farina',
+        paragraphs: [
+          'Per 6 panetti da 280 g: 1.000 g farina Tipo 0 (W 260–280), 660 g acqua (66%), 25 g sale (2,5%), 20 g olio EVO (2%), 2 g lievito fresco (per 20h frigo + 4h T.A.). Verifica subito le varianti nel nostro calcolatore di idratazione.',
+        ],
+      },
+    ],
+    relatedTools: [
+      {slug: 'calcolo-idratazione-impasto-pizza', label: 'Calcolatore idratazione & olio', reason: 'Calcola le dosi al 66% con 2% olio EVO per forno domestico.'},
+      {slug: 'temperatura-forno-pizza', label: 'Guida cottura forno di casa', reason: 'Verifica tempi esatti tra pietra refrattaria e piastra d’acciaio.'},
+    ],
+  },
+  {
+    slug: 'quanto-lievito-usare-impasto-pizza-24-ore',
+    title: 'Quanto lievito usare per la pizza a 24 ore: tabella temperature e frigo',
+    seoTitle: 'Quanto Lievito per Pizza 24 Ore: Dosi Ambiente e Frigo 4°C',
+    seoDescription: 'Dosi esatte di lievito di birra fresco, secco e Li.Co.Li per 1 kg di farina su 24 ore: differenze tra 22°C ambiente, estate 28°C e maturazione in frigo.',
+    subtitle: 'Guida al dosaggio preciso di lievito fresco, secco e lievito madre in base alla temperatura ambiente e alla sosta a 4°C.',
+    quickAnswer: 'Per 1 kg di farina su 24 ore servono circa 0,8–1,2 g di lievito di birra fresco se lavori tutto a 20–22°C, oppure 2–2,5 g se fai 18–20 ore in frigorifero a 4°C più 4–6 ore di appretto. Se usi lievito secco attivo, dividi semplicemente la dose del fresco per 3.',
+    date: '25 Novembre 2026',
+    dateUpdated: '26 Novembre 2026',
+    readTime: '5 min',
+    category: 'Fermentazione',
+    tableOfContents: [
+      {id: 'regola-24-ore', title: 'Perché 24 ore non hanno una sola dose fissa'},
+      {id: 'ambiente-vs-frigo', title: '24 ore a temperatura ambiente contro 24 ore con frigo'},
+      {id: 'estate-inverno', title: 'Come correggere il lievito tra estate (28°C) e inverno (18°C)'},
+      {id: 'conversione-fresco-secco', title: 'Tabella di conversione fresco, secco e Li.Co.Li'},
+    ],
+    sections: [
+      {
+        id: 'regola-24-ore',
+        heading: 'Perché 24 ore non hanno una sola dose fissa',
+        paragraphs: [
+          'La velocità di moltiplicazione dei lieviti (Saccharomyces cerevisiae) segue una curva esponenziale legata alla temperatura: ogni aumento di circa 8–10°C raddoppia l’attività fermentativa.',
+          'Dosare a occhio "un cubetto da 25 g per 1 kg di farina" è l’errore principale degli impasti casalinghi: su 24 ore porta a sovralievitazione acida, collasso del glutine e sapore sgradevole.',
+        ],
+        callout: 'Su 1 kg di farina per 24 ore servono tra 0,8 g (a 22°C continui) e 2–2,5 g (con 18–20 ore in frigo a 4°C).',
+      },
+      {
+        id: 'ambiente-vs-frigo',
+        heading: '24 ore a temperatura ambiente contro 24 ore con frigo',
+        paragraphs: [
+          'Se gestisci tutte le 24 ore a 20°C fuori frigo, ti occorre pochissimo lievito fresco (circa 0,8–1 g su 1 kg di farina) e una farina con forza W 280–300.',
+          'Se invece utilizzi la maturazione mista (18–20 ore a 4°C in frigorifero seguite da 4–6 ore di appretto a 22°C), il freddo quasi blocca la spinta dei lieviti: conviene salire a 2–2,5 g di lievito fresco per avere panetti ben sviluppati al momento dello staglio.',
+        ],
+      },
+      {
+        id: 'estate-inverno',
+        heading: 'Come correggere il lievito tra estate (28°C) e inverno (18°C)',
+        paragraphs: [
+          'In estate con cucina a 27–28°C riduci il lievito del 40–50% e usa acqua fredda di frigorifero per chiudere l’impasto a 23–24°C. In inverno sotto i 19°C puoi aumentarlo del 25–30% o allungare l’appretto finale.',
+          'Usa il nostro calcolatore di lievitazione e il pianificatore orari a ritroso per adattare automaticamente grammi e tempi alla tua stanza.',
+        ],
+      },
+      {
+        id: 'conversione-fresco-secco',
+        heading: 'Tabella di conversione fresco, secco e Li.Co.Li',
+        paragraphs: [
+          'Quando la dose di lievito fresco scende sotto 1 g, una normale bilancia da cucina fatica a misurarlo: passa al lievito secco attivo (rapporto 1:3, quindi 0,33 g per 1 g fresco) oppure sciogli 2 g di fresco in 100 ml d’acqua usando esattamente 50 ml della soluzione.',
+        ],
+      },
+    ],
+    comparisonTable: {
+      caption: 'Dosi indicative su 1 kg di farina per 24 ore totali',
+      headers: ['Scenario (24 ore)', 'Lievito fresco', 'Lievito secco attivo', 'Farina consigliata'],
+      rows: [
+        ['24h a temperatura ambiente (20–22°C)', '0,8 – 1,2 g', '0,3 – 0,4 g', 'W 270 – 300'],
+        ['18h frigo (4°C) + 6h appretto (22°C)', '2,0 – 2,5 g', '0,7 – 0,8 g', 'W 260 – 290'],
+        ['Estate (27–28°C) con 18h frigo', '1,0 – 1,5 g', '0,35 – 0,5 g', 'W 280 – 310'],
+      ],
+    },
+    relatedTools: [
+      {slug: 'calcolo-lievito-pizza', label: 'Calcolatore lievito pizza', reason: 'Inserisci temperatura della tua stanza e ore di frigo.'},
+      {slug: 'convertitore-lievito-pizza', label: 'Convertitore fresco ↔ secco', reason: 'Converti al grammo tra fresco, secco e madre.'},
+    ],
   },
 ];
+
+export const blogArticles: BlogArticle[] = [...baseBlogArticles, ...extraBlogArticles];
 
 const italianMonths: Record<string, string> = {
   gennaio: '01',

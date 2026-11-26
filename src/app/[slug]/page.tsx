@@ -12,35 +12,34 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   const t = tools.find((x) => x.slug === slug);
   if (!t) return {title: 'Pagina non trovata'};
 
-  const title = `${t.name}: calcolatore pizza e dosi impasto`;
-  const description = `${t.aeoCapsule} Calcolo immediato e gratuito su Impastario.`;
+  const title = t.seoTitle || `${t.name}: calcolatore pizza e dosi impasto`;
+  const description = t.seoDescription || `${t.aeoCapsule} Calcolo immediato e gratuito su Impastario.`;
 
   return {
     title,
     description,
-    keywords: `${t.keywords}, calcolatore pizza, pizza dough calculator, baker math, lievitazione pizza, pizza recipe calculator, hydration calculator`,
     alternates: {canonical: `/${t.slug}`},
     openGraph: {
       type: 'website',
       locale: 'it_IT',
       siteName: 'Impastario',
-      title: `${t.name} · Impastario`,
+      title: `${title} · Impastario`,
       description,
       url: `https://impastario.bond/${t.slug}`,
       images: [
         {
-          url: '/og-image.svg',
+          url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `${t.name} · Calcolatore Pizza`,
+          alt: `${t.name} · Calcolatore Pizza Impastario`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${t.name} · Impastario`,
+      title: `${title} · Impastario`,
       description,
-      images: ['/og-image.svg'],
+      images: ['/og-image.png'],
     },
   };
 }
@@ -53,13 +52,13 @@ export default async function ToolPage({params}: {params: Promise<{slug: string}
   const webAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: `${tool.name} · Calcolatore Pizza | Pizza Dough Calculator`,
-    alternateName: [tool.name, `${tool.name} Calcolatore`, `Pizza ${tool.name} Calculator`],
+    name: tool.seoTitle || `${tool.name} · Calcolatore Pizza`,
+    alternateName: [tool.name, `${tool.name} Impastario`],
     url: `https://impastario.bond/${tool.slug}`,
-    description: tool.aeoCapsule || tool.intro,
-    applicationCategory: 'BakingApplication',
+    description: tool.seoDescription || tool.aeoCapsule || tool.intro,
+    applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
-    inLanguage: ['it-IT', 'en-US'],
+    inLanguage: 'it-IT',
     browserRequirements: 'Requires JavaScript. Requires HTML5.',
     offers: {
       '@type': 'Offer',
